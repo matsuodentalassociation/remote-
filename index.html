@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>睡眠アプリ センサーテスト</title>
+
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 12px 20px;
+      margin: 5px 0;
+    }
+
+    #status {
+      background: #f0f0f0;
+      padding: 15px;
+      margin-top: 15px;
+      white-space: pre-wrap;
+    }
+
+    .value {
+      font-size: 24px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>センサーテスト</h1>
+
+<button id="startButton">テスト開始</button>
+
+<div id="status">
+まだテストしていません。
+</div>
+
+<hr>
+
+<h2>マイク</h2>
+<div id="micStatus">---</div>
+
+<h2>モーションセンサー</h2>
+
+<div>
+  加速度 X：
+  <span id="accX" class="value">---</span>
+</div>
+
+<div>
+  加速度 Y：
+  <span id="accY" class="value">---</span>
+</div>
+
+<div>
+  加速度 Z：
+  <span id="accZ" class="value">---</span>
+</div>
+
+<div>
+  回転 Alpha：
+  <span id="alpha" class="value">---</span>
+</div>
+
+<div>
+  回転 Beta：
+  <span id="beta" class="value">---</span>
+</div>
+
+<div>
+  回転 Gamma：
+  <span id="gamma" class="value">---</span>
+</div>
+
+
+<script>
+
+const status = document.getElementById("status");
+const micStatus = document.getElementById("micStatus");
+
+
+// --------------------------------
+// テスト開始
+// --------------------------------
+
+document.getElementById("startButton").addEventListener("click", async () => {
+
+  status.textContent =
+    "Secure Context : " + window.isSecureContext + "\n" +
+    "テストを開始しています…";
+
+  // ==============================
+  // ① マイク
+  // ==============================
+
+  try {
+
+    const stream =
+      await navigator.mediaDevices.getUserMedia({
+        audio: true
+      });
+
+    stream.getTracks().forEach(track => track.stop());
+
+    micStatus.textContent = "✅ マイク OK";
+
+    status.textContent += "\nマイク：OK";
+
+  } catch (error) {
+
+    micStatus.textContent =
+      "❌ マイク NG\n" +
+      error.name + "\n" +
+      error.message;
+
+    status.textContent +=
+      "\nマイク：NG\n" +
+      error.name + " " +
+      error.message;
+  }
+
+
+  // ==============================
+  // ② モーションセンサー
+  // ==============================
+
+  try {
+
+    // iPhone / iPadなどで必要になる場合がある
+    if (
+      typeof DeviceMotionEvent !== "undefined" &&
+      typeof DeviceMotionEvent.requestPermission === "function"
+    ) {
+
+      const permission =
+        await DeviceMotionEvent.requestPermission();
+
+      if (permission !== "granted") {
+        throw new Error("モーションセンサー許可が拒否されました");
+      }
+    }
+
+    window.addEventListener(
+      "devicemotion",
+      motionHandler
+    );
+
+    status.textContent +=
+      "\nモーションセンサー：待機中";
+
+  } catch (error) {
+
+    status.textContent +=
+      "\nモーションセンサー：NG\n" +
+      error.message;
+  }
+
+});
+
+
+// --------------------------------
+// モーションセンサー受信
+// --------------------------------
+
+function motionHandler(event) {
+
+  const acc = event.accelerationIncludingGravity;
+
+  if (acc) {
+
+    document.getElementById("accX").textContent =
+      format(acc.x);
+
+    document.getElementById("accY").textContent =
+      format(acc.y);
+
+    document.getElementById("accZ").textContent =
+      format(acc.z);
+  }
+
+
+  if (event.rotationRate) {
+
+    document.getElementById("alpha").textContent =
+      format(event.rotationRate.alpha);
+
+    document.getElementById("beta").textContent =
+      format(event.rotationRate.beta);
+
+    document.getElementById("gamma").textContent =
+      format(event.rotationRate.gamma);
+  }
+
+}
+
+
+// --------------------------------
+// 数値表示
+// --------------------------------
+
+function format(value) {
+
+  if (value === null || value === undefined) {
+    return "---";
+  }
+
+  return Number(value).toFixed(2);
+}
+
+</script>
+
+</body>
+</html>
