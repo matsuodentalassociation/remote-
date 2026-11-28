@@ -13,46 +13,51 @@
     background: #101418; color: #f2f4f6;
     display: flex; flex-direction: column; height: 100dvh; overflow: hidden;
   }
-  .scene { display: none; flex-direction: column; height: 100%; padding: 16px; gap: 14px; }
+  .scene { display: none; flex-direction: column; height: 100%; padding: 20px; gap: 12px; width: 100%; max-width: 640px; margin: 0 auto; }
   .scene.on { display: flex; }
-  h1 { font-size: 20px; font-weight: 700; text-align: center; margin-top: 10px; }
-  .sub { text-align: center; color: #aeb8c2; font-size: 14px; }
+  h1 { font-size: 18px; font-weight: 600; text-align: center; margin-top: 12px; letter-spacing: .04em; }
+  .sub { text-align: center; color: #8b96a1; font-size: 13px; }
   .bigbtn {
-    display: block; width: 100%; padding: 20px 12px; font-size: 20px; font-weight: 700;
-    border: none; border-radius: 14px; background: #2f7fe0; color: #fff; cursor: pointer;
+    display: block; width: 100%; padding: 15px 12px; font-size: 17px; font-weight: 600;
+    border: none; border-radius: 12px; background: #3a7bd5; color: #fff; cursor: pointer;
+    letter-spacing: .03em; box-shadow: 0 2px 10px rgba(0,0,0,.35);
   }
-  .bigbtn:active { opacity: .8; }
+  .bigbtn:active { opacity: .85; }
   .bigbtn.rec { background: #d92c2c; }
-  .bigbtn.ghost { background: #2a3138; color: #f2f4f6; font-size: 16px; padding: 14px 12px; }
-  .bigbtn:disabled { background: #3a424a; color: #8b96a1; }
+  .bigbtn.line { background: #06c755; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+  .bigbtn.ghost {
+    background: transparent; color: #c7d0d8; font-size: 14px; font-weight: 500;
+    padding: 10px 12px; border: 1px solid #3a424a; box-shadow: none;
+  }
+  .bigbtn:disabled { background: #3a424a; color: #8b96a1; box-shadow: none; }
   input[type="text"] {
-    width: 100%; padding: 14px; font-size: 17px; border-radius: 10px;
+    width: 100%; padding: 12px 14px; font-size: 16px; border-radius: 10px;
     border: 1px solid #3a424a; background: #1a2026; color: #f2f4f6;
   }
   .linkbox {
-    background: #1a2026; border: 1px solid #3a424a; border-radius: 10px;
-    padding: 12px; font-size: 13px; word-break: break-all; color: #9fd0ff;
+    background: transparent; border: 1px solid #2c343c; border-radius: 10px;
+    padding: 9px 11px; font-size: 12px; word-break: break-all; color: #7d8a96;
   }
-  .video-wrap { position: relative; flex: 1; min-height: 0; background: #000; border-radius: 14px; overflow: hidden; }
+  .video-wrap { position: relative; flex: 1; min-height: 0; background: #000; border-radius: 12px; overflow: hidden; }
   .video-wrap video.remote { width: 100%; height: 100%; object-fit: contain; background: #000; }
   video.self {
-    position: absolute; right: 10px; bottom: 10px; width: 26%; max-width: 150px;
-    border-radius: 10px; border: 2px solid rgba(255,255,255,.35); background: #222;
+    position: absolute; right: 10px; bottom: 10px; width: 24%; max-width: 140px;
+    border-radius: 10px; border: 1px solid rgba(255,255,255,.35); background: #222;
   }
   .waiting {
     position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    color: #aeb8c2; font-size: 17px; text-align: center; padding: 20px;
+    color: #aeb8c2; font-size: 16px; text-align: center; padding: 20px;
   }
   .recmark {
     position: absolute; top: 12px; left: 12px; display: none;
-    background: rgba(0,0,0,.55); color: #ff4d4d; font-weight: 700; font-size: 17px;
-    padding: 7px 14px; border-radius: 999px; align-items: center; gap: 8px;
+    background: rgba(0,0,0,.55); color: #ff4d4d; font-weight: 700; font-size: 16px;
+    padding: 6px 13px; border-radius: 999px; align-items: center; gap: 8px;
   }
   .recmark.on { display: flex; }
-  .recmark .dot { width: 13px; height: 13px; border-radius: 50%; background: #ff2d2d; animation: blink 1.1s steps(1) infinite; }
+  .recmark .dot { width: 12px; height: 12px; border-radius: 50%; background: #ff2d2d; animation: blink 1.1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: .15; } }
   .statuschip {
-    align-self: center; font-size: 15px; font-weight: 700; padding: 8px 18px; border-radius: 999px;
+    align-self: center; font-size: 14px; font-weight: 600; padding: 7px 16px; border-radius: 999px;
     background: #2a3138; color: #aeb8c2;
   }
   .statuschip.rec { background: #5a1414; color: #ff6b6b; }
@@ -62,19 +67,19 @@
   .seglist { overflow-y: auto; display: flex; flex-direction: column; gap: 8px; max-height: 30%; }
   .seg {
     display: flex; align-items: center; gap: 8px; background: #1a2026;
-    border: 1px solid #2c343c; border-radius: 10px; padding: 9px 10px; font-size: 14px;
+    border: 1px solid #2c343c; border-radius: 10px; padding: 8px 10px; font-size: 13px;
   }
   .seg .grow { flex: 1; }
   .seg button {
-    border: none; border-radius: 8px; padding: 9px 12px; font-size: 14px; font-weight: 700; cursor: pointer;
-    background: #2f7fe0; color: #fff;
+    border: none; border-radius: 8px; padding: 7px 11px; font-size: 13px; font-weight: 600; cursor: pointer;
+    background: #3a7bd5; color: #fff;
   }
   .seg button.del { background: #5a2b2b; color: #ff9c9c; }
   .seg button.save { background: #245c38; color: #b9f4cd; }
   .toast {
     position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(20px);
-    background: rgba(20,26,32,.95); color: #fff; padding: 13px 20px; border-radius: 999px;
-    font-size: 15px; font-weight: 700; opacity: 0; pointer-events: none; transition: all .25s; z-index: 50;
+    background: rgba(20,26,32,.95); color: #fff; padding: 12px 18px; border-radius: 999px;
+    font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: all .25s; z-index: 50;
     border: 1px solid #3a424a; white-space: nowrap;
   }
   .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -84,8 +89,9 @@
   }
   .overlay.on { display: flex; }
   .overlay video { flex: 1; min-height: 0; width: 100%; background: #000; }
-  .status { text-align: center; font-size: 14px; color: #aeb8c2; min-height: 20px; }
+  .status { text-align: center; font-size: 13px; color: #8b96a1; min-height: 18px; }
   .status.err { color: #ff8a8a; }
+  .spacer { height: 10px; }
 </style>
 </head>
 <body>
@@ -95,11 +101,25 @@
   <h1>リモート面接</h1>
   <p class="sub">相手に送るリンクを作ります</p>
   <input type="text" id="guest-name" placeholder="相手の名前（任意）">
-  <button class="bigbtn" id="btn-host-start">面談の準備をする</button>
+  <button class="bigbtn" id="btn-host-start">リンクを作る</button>
   <p class="status" id="host-start-status"></p>
 </div>
 
-<!-- ===== ホスト：待機・通話 ===== -->
+<!-- ===== ホスト：リンク送信 ===== -->
+<div class="scene" id="scene-host-send">
+  <h1>リンクを送る</h1>
+  <button class="bigbtn line" id="btn-send-line">LINEで送る</button>
+  <button class="bigbtn" id="btn-send-mail">メールで送る</button>
+  <div class="row">
+    <button class="bigbtn ghost" id="btn-copy-link">リンクをコピー</button>
+  </div>
+  <div class="linkbox" id="host-link"></div>
+  <div class="spacer"></div>
+  <button class="bigbtn" id="btn-host-begin" style="background:#e8ecf0; color:#14181c;">面談をはじめる</button>
+  <p class="status" id="host-send-status"></p>
+</div>
+
+<!-- ===== ホスト：通話 ===== -->
 <div class="scene" id="scene-host-call">
   <div class="video-wrap">
     <video class="remote" id="host-remote" autoplay playsinline></video>
@@ -107,19 +127,14 @@
     <div class="recmark" id="host-recmark"><span class="dot"></span>録画中 <span id="host-rectime">0:00</span></div>
     <video class="self" id="host-self" autoplay playsinline muted></video>
   </div>
-  <div id="host-link-area">
-    <button class="bigbtn" id="btn-send-line" style="background:#06c755;">LINEで送る</button>
-    <button class="bigbtn" id="btn-send-mail" style="margin-top:10px;">メールで送る</button>
-    <div class="row" style="margin-top:10px;">
-      <button class="bigbtn ghost" id="btn-copy-link">リンクをコピー</button>
-    </div>
-    <div class="linkbox" id="host-link" style="margin-top:10px;"></div>
+  <div class="row" id="host-resend-row">
+    <button class="bigbtn ghost" id="btn-copy-link2">リンクをコピー</button>
   </div>
   <div id="host-rec-controls" style="display:none; flex-direction:column; gap:10px;">
     <button class="bigbtn rec" id="btn-rec-start">● 録画する</button>
     <div class="row" id="host-rec-on" style="display:none;">
       <button class="bigbtn" id="btn-rec-keep">止めて残す</button>
-      <button class="bigbtn ghost side" id="btn-rec-discard" style="background:#5a2b2b; color:#ff9c9c;">消して止める</button>
+      <button class="bigbtn ghost side" id="btn-rec-discard" style="background:#5a2b2b; color:#ff9c9c; border:none;">消して止める</button>
     </div>
   </div>
   <div class="seglist" id="host-segs"></div>
@@ -142,7 +157,7 @@
 <div class="scene" id="scene-guest-call">
   <div class="video-wrap">
     <video class="remote" id="guest-remote" autoplay playsinline></video>
-    <div class="waiting" id="guest-waiting">接続しています…</div>
+    <div class="waiting" id="guest-waiting">相手の準備を待っています…</div>
     <div class="recmark" id="guest-recmark"><span class="dot"></span>録画中</div>
     <video class="self" id="guest-self" autoplay playsinline muted></video>
   </div>
@@ -227,54 +242,18 @@
   if (!isGuest) {
     show("scene-host-start");
     var peer = null, localStream = null, remoteStream = null, dataConn = null;
-    var segs = [];           // {blob, startedAt:Date, durMs, url}
+    var segs = [];
     var recorder = null, recChunks = [], recStartedAt = 0, recTimer = null, discardNext = false;
     var guestName = "";
     var guestLink = "";
 
+    // 1) リンクを作る（この時点ではまだ何も接続しない）
     $("btn-host-start").addEventListener("click", function(){
       guestName = $("guest-name").value.trim();
-      var st = $("host-start-status"); st.textContent = "カメラとマイクを準備しています…"; st.className = "status";
-      getMedia().then(function(stream){
-        localStream = stream;
-        roomCode = makeCode();
-        peer = new Peer(PEER_PREFIX + roomCode, peerOptions());
-        peer.on("open", function(){
-          $("host-self").srcObject = localStream;
-          var link = location.href.split("#")[0].split("?")[0] + "#room=" + roomCode;
-          guestLink = link;
-          $("host-link").textContent = link;
-          show("scene-host-call");
-          $("host-status").textContent = "「LINEで送る」か「メールで送る」を押してください";
-        });
-        peer.on("call", function(call){
-          call.answer(localStream);
-          call.on("stream", function(rs){
-            remoteStream = rs;
-            $("host-remote").srcObject = rs;
-            $("host-waiting").style.display = "none";
-            $("host-link-area").style.display = "none";
-            $("host-rec-controls").style.display = "flex";
-            $("host-status").textContent = "つながりました";
-          });
-          call.on("close", function(){ $("host-status").textContent = "相手が退出しました"; });
-        });
-        peer.on("connection", function(conn){
-          dataConn = conn;
-        });
-        peer.on("error", function(err){
-          var s = $("host-status"); s.textContent = "接続で問題が起きました（" + err.type + "）"; s.className = "status err";
-        });
-      }).catch(function(err){
-        st.textContent = mediaErrorText(err); st.className = "status err";
-      });
-    });
-
-    $("btn-copy-link").addEventListener("click", function(){
-      var link = $("host-link").textContent;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(link).then(function(){ toast("リンクをコピーしました"); });
-      } else { toast("リンクを長押しでコピーしてください"); }
+      roomCode = makeCode();
+      guestLink = location.href.split("#")[0].split("?")[0] + "#room=" + roomCode;
+      $("host-link").textContent = guestLink;
+      show("scene-host-send");
     });
 
     function inviteText(){
@@ -290,12 +269,51 @@
     $("btn-send-line").addEventListener("click", function(){
       if (!guestLink) return;
       openShare("https://line.me/R/share?text=" + encodeURIComponent(inviteText()), true);
-      $("host-status").textContent = "相手の接続を待っています…";
     });
     $("btn-send-mail").addEventListener("click", function(){
       if (!guestLink) return;
       openShare("mailto:?subject=" + encodeURIComponent("面談のご案内") + "&body=" + encodeURIComponent(inviteText()), false);
-      $("host-status").textContent = "相手の接続を待っています…";
+    });
+    function copyLink(){
+      if (!guestLink) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(guestLink).then(function(){ toast("リンクをコピーしました"); });
+      } else { toast("リンクを長押しでコピーしてください"); }
+    }
+    $("btn-copy-link").addEventListener("click", copyLink);
+    $("btn-copy-link2").addEventListener("click", copyLink);
+
+    // 2) 面談をはじめる（ここで初めてカメラと接続を開始する）
+    $("btn-host-begin").addEventListener("click", function(){
+      var st = $("host-send-status"); st.textContent = "カメラとマイクを準備しています…"; st.className = "status";
+      getMedia().then(function(stream){
+        localStream = stream;
+        peer = new Peer(PEER_PREFIX + roomCode, peerOptions());
+        peer.on("open", function(){
+          $("host-self").srcObject = localStream;
+          show("scene-host-call");
+        });
+        peer.on("call", function(call){
+          call.answer(localStream);
+          call.on("stream", function(rs){
+            remoteStream = rs;
+            $("host-remote").srcObject = rs;
+            $("host-waiting").style.display = "none";
+            $("host-resend-row").style.display = "none";
+            $("host-rec-controls").style.display = "flex";
+            $("host-status").textContent = "つながりました";
+          });
+          call.on("close", function(){ $("host-status").textContent = "相手が退出しました"; });
+        });
+        peer.on("connection", function(conn){
+          dataConn = conn;
+        });
+        peer.on("error", function(err){
+          var s = $("host-status"); s.textContent = "接続で問題が起きました（" + err.type + "）"; s.className = "status err";
+        });
+      }).catch(function(err){
+        st.textContent = mediaErrorText(err); st.className = "status err";
+      });
     });
 
     function sendGuest(obj){ if (dataConn && dataConn.open) { try { dataConn.send(obj); } catch(e) {} } }
@@ -416,7 +434,7 @@
 
   /* ================= ゲスト ================= */
   show("scene-guest-start");
-  var gPeer = null, gLocal = null;
+  var gPeer = null, gLocal = null, gConnected = false, gTries = 0;
   $("btn-guest-join").addEventListener("click", function(){
     var st = $("guest-start-status"); st.textContent = "カメラとマイクを準備しています…"; st.className = "status";
     getMedia().then(function(stream){
@@ -425,38 +443,57 @@
       gPeer.on("open", function(){
         $("guest-self").srcObject = gLocal;
         show("scene-guest-call");
-        var conn = gPeer.connect(PEER_PREFIX + roomCode);
-        conn.on("data", function(msg){
-          if (!msg || !msg.t) return;
-          if (msg.t === "rec-start") {
-            $("guest-recmark").classList.add("on");
-            var chip = $("guest-chip"); chip.textContent = "● 記録中です"; chip.classList.add("rec");
-            toast("記録がはじまりました");
-          } else if (msg.t === "rec-keep") {
-            $("guest-recmark").classList.remove("on");
-            var c2 = $("guest-chip"); c2.textContent = "記録していません"; c2.classList.remove("rec");
-            toast("記録が保存されました");
-          } else if (msg.t === "rec-discard" || msg.t === "seg-delete") {
-            $("guest-recmark").classList.remove("on");
-            var c3 = $("guest-chip"); c3.textContent = "記録していません"; c3.classList.remove("rec");
-            toast("今の記録は削除されました");
-          }
-        });
-        var call = gPeer.call(PEER_PREFIX + roomCode, gLocal);
-        call.on("stream", function(rs){
-          $("guest-remote").srcObject = rs;
-          $("guest-waiting").style.display = "none";
-        });
-        call.on("close", function(){ $("guest-status").textContent = "面談が終了しました"; });
+        attemptCall();
       });
       gPeer.on("error", function(err){
-        var s = $("guest-status"); s.textContent = "接続で問題が起きました（" + err.type + "）"; s.className = "status err";
-        var ss = $("guest-start-status"); ss.textContent = "接続で問題が起きました"; ss.className = "status err";
+        if (err.type === "peer-unavailable") {
+          $("guest-waiting").textContent = "相手の準備を待っています…";
+        } else {
+          var s = $("guest-status"); s.textContent = "接続で問題が起きました（" + err.type + "）"; s.className = "status err";
+        }
       });
     }).catch(function(err){
       st.textContent = mediaErrorText(err); st.className = "status err";
     });
   });
+
+  function attemptCall(){
+    if (gConnected || !gPeer || !gLocal) return;
+    gTries++;
+    var conn = gPeer.connect(PEER_PREFIX + roomCode);
+    conn.on("data", function(msg){
+      if (!msg || !msg.t) return;
+      if (msg.t === "rec-start") {
+        $("guest-recmark").classList.add("on");
+        var chip = $("guest-chip"); chip.textContent = "● 記録中です"; chip.classList.add("rec");
+        toast("記録がはじまりました");
+      } else if (msg.t === "rec-keep") {
+        $("guest-recmark").classList.remove("on");
+        var c2 = $("guest-chip"); c2.textContent = "記録していません"; c2.classList.remove("rec");
+        toast("記録が保存されました");
+      } else if (msg.t === "rec-discard" || msg.t === "seg-delete") {
+        $("guest-recmark").classList.remove("on");
+        var c3 = $("guest-chip"); c3.textContent = "記録していません"; c3.classList.remove("rec");
+        toast("今の記録は削除されました");
+      }
+    });
+    var call = gPeer.call(PEER_PREFIX + roomCode, gLocal);
+    call.on("stream", function(rs){
+      gConnected = true;
+      $("guest-remote").srcObject = rs;
+      $("guest-waiting").style.display = "none";
+    });
+    call.on("close", function(){
+      if (!gConnected) return;
+      $("guest-status").textContent = "面談が終了しました";
+    });
+    setTimeout(function(){
+      if (!gConnected && gTries < 30) {
+        try { call.close(); } catch(e) {}
+        attemptCall();
+      }
+    }, 6000);
+  }
 })();
 </script>
 </body>
