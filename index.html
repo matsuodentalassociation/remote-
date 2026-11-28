@@ -108,10 +108,12 @@
     <video class="self" id="host-self" autoplay playsinline muted></video>
   </div>
   <div id="host-link-area">
-    <div class="linkbox" id="host-link"></div>
+    <button class="bigbtn" id="btn-send-line" style="background:#06c755;">LINEで送る</button>
+    <button class="bigbtn" id="btn-send-mail" style="margin-top:10px;">メールで送る</button>
     <div class="row" style="margin-top:10px;">
       <button class="bigbtn ghost" id="btn-copy-link">リンクをコピー</button>
     </div>
+    <div class="linkbox" id="host-link" style="margin-top:10px;"></div>
   </div>
   <div id="host-rec-controls" style="display:none; flex-direction:column; gap:10px;">
     <button class="bigbtn rec" id="btn-rec-start">● 録画する</button>
@@ -193,7 +195,16 @@
     $(id).classList.add("on");
   }
   function getMedia(){
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      return Promise.reject(new Error("insecure"));
+    }
     return navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+  }
+  function mediaErrorText(err){
+    if (err && err.message === "insecure") {
+      return "この開き方ではカメラとマイクが使えません。GitHubなどのURLで開いてください。";
+    }
+    return "カメラとマイクを使えませんでした。許可を確認してください。";
   }
   function saveBlob(blob, filename){
     var file = null;
@@ -219,6 +230,7 @@
     var segs = [];           // {blob, startedAt:Date, durMs, url}
     var recorder = null, recChunks = [], recStartedAt = 0, recTimer = null, discardNext = false;
     var guestName = "";
+    var guestLink = "";
 
     $("btn-host-start").addEventListener("click", function(){
       guestName = $("guest-name").value.trim();
@@ -230,9 +242,10 @@
         peer.on("open", function(){
           $("host-self").srcObject = localStream;
           var link = location.href.split("#")[0].split("?")[0] + "#room=" + roomCode;
+          guestLink = link;
           $("host-link").textContent = link;
           show("scene-host-call");
-          $("host-status").textContent = "このリンクを相手に送ってください";
+          $("host-status").textContent = "「LINEで送る」か「メールで送る」を押してください";
         });
         peer.on("call", function(call){
           call.answer(localStream);
@@ -252,8 +265,8 @@
         peer.on("error", function(err){
           var s = $("host-status"); s.textContent = "接続で問題が起きました（" + err.type + "）"; s.className = "status err";
         });
-      }).catch(function(){
-        st.textContent = "カメラとマイクを使えませんでした。許可を確認してください。"; st.className = "status err";
+      }).catch(function(err){
+        st.textContent = mediaErrorText(err); st.className = "status err";
       });
     });
 
@@ -262,6 +275,27 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(link).then(function(){ toast("リンクをコピーしました"); });
       } else { toast("リンクを長押しでコピーしてください"); }
+    });
+
+    function inviteText(){
+      var head = guestName ? guestName + "さん、" : "";
+      return head + "面談のご案内です。時間になりましたら、下のリンクをタップして参加してください。\n" + guestLink;
+    }
+    function openShare(url, newTab){
+      var a = document.createElement("a");
+      a.href = url;
+      if (newTab) { a.target = "_blank"; a.rel = "noopener"; }
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+    $("btn-send-line").addEventListener("click", function(){
+      if (!guestLink) return;
+      openShare("https://line.me/R/share?text=" + encodeURIComponent(inviteText()), true);
+      $("host-status").textContent = "相手の接続を待っています…";
+    });
+    $("btn-send-mail").addEventListener("click", function(){
+      if (!guestLink) return;
+      openShare("mailto:?subject=" + encodeURIComponent("面談のご案内") + "&body=" + encodeURIComponent(inviteText()), false);
+      $("host-status").textContent = "相手の接続を待っています…";
     });
 
     function sendGuest(obj){ if (dataConn && dataConn.open) { try { dataConn.send(obj); } catch(e) {} } }
@@ -419,8 +453,8 @@
         var s = $("guest-status"); s.textContent = "接続で問題が起きました（" + err.type + "）"; s.className = "status err";
         var ss = $("guest-start-status"); ss.textContent = "接続で問題が起きました"; ss.className = "status err";
       });
-    }).catch(function(){
-      st.textContent = "カメラとマイクを使えませんでした。許可を確認してください。"; st.className = "status err";
+    }).catch(function(err){
+      st.textContent = mediaErrorText(err); st.className = "status err";
     });
   });
 })();
