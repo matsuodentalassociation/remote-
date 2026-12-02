@@ -2,1190 +2,1287 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>リモート面接 v6・実演用</title>
+<title>共同作成・会員登録シート v7</title>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
-  :root{color-scheme:dark}
-  *{box-sizing:border-box}
-  body{margin:0;background:#101418;color:#f2f4f6;font-family:"Hiragino Sans","Noto Sans JP",sans-serif}
-  button,input{font:inherit}
-  button{cursor:pointer}
-  button:disabled{opacity:.45;cursor:default}
-  .scene{display:none;max-width:680px;margin:auto;padding:16px}
-  .scene.on{display:block}
-  h1{font-size:20px;margin:12px 0}
-  h2{font-size:17px}
-  p{line-height:1.7}
-  .note{color:#b1bdc8;font-size:13px}
-  .notice{background:#283026;border:1px solid #687256;padding:12px;border-radius:10px;font-size:13px;line-height:1.7;margin:12px 0}
-  .panel{background:#1a2026;border:1px solid #36414b;border-radius:12px;padding:14px;margin:12px 0}
-  .btn{display:block;width:100%;padding:13px 10px;background:#3a7bd5;color:#fff;border:0;border-radius:10px;font-weight:600;margin:9px 0;min-height:46px}
-  .ghost{background:#26313c}
-  .red{background:#b92d37}
-  .green{background:#24713e}
-  .row{display:flex;gap:10px;flex-wrap:wrap}
-  .row>.btn{flex:1;min-width:130px}
-  label{display:block;margin:10px 0;font-size:14px}
-  input{display:block;width:100%;padding:12px;border:1px solid #495763;border-radius:9px;background:#101418;color:#fff;margin-top:8px}
-  .link{word-break:break-all;background:#101418;padding:12px;border-radius:8px;font-size:13px;user-select:all}
-  .status{font-size:14px;line-height:1.7;color:#bdc9d4;white-space:pre-wrap}
-  .error{color:#ffaaaa}
-  .video-wrap{position:relative;background:#000;border-radius:12px;overflow:hidden;height:52dvh;min-height:230px;max-height:580px}
-  video.remote{height:100%;width:100%;object-fit:contain}
-  video.self{position:absolute;bottom:12px;right:12px;width:25%;max-height:30%;border:1px solid #aaa;border-radius:8px;background:#222}
-  .waiting{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;pointer-events:none}
-  .recmark{position:absolute;top:0;left:0;right:0;background:#a2222c;color:#fff;text-align:center;padding:12px;font-weight:700;z-index:2}
-  .badge{padding:10px;background:#26313c;border-radius:8px;margin:10px 0;font-size:14px}
-  .badge.rec{background:#681b25;color:#fff}
-  .seg{border:1px solid #36414b;border-radius:10px;padding:12px;margin:10px 0}
-  .seg p{margin:4px 0}
-  .overlay{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.96);padding:16px;display:flex;flex-direction:column;gap:10px}
-  .overlay video{width:100%;flex:1;min-height:0}
-  [hidden]{display:none!important}
-  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#26313c;border:1px solid #718091;border-radius:12px;padding:12px 16px;z-index:100;max-width:92%;width:max-content}
-  @media(max-width:420px){.scene{padding:12px}.video-wrap{height:43dvh}.row{gap:7px}}
+:root{color-scheme:light;--green:#164b40;--gold:#ad8b43;--border:#d6ddd9}
+*{box-sizing:border-box}
+body{margin:0;color:#23352f;background:#edf1ee;font-family:"Hiragino Sans","Noto Sans JP",sans-serif}
+button,input,textarea{font:inherit}
+button,a.button{cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+[hidden]{display:none!important}
+h1{font-size:21px;margin:8px 0}
+h2{font-size:18px;margin:0 0 12px}
+p{line-height:1.65}
+.screen{display:none}
+.screen.on{display:block}
+.start{max-width:650px;margin:auto;padding:22px}
+.box{padding:18px;background:white;border:1px solid var(--border);border-radius:14px;margin:14px 0}
+.notice{padding:12px;background:#fff8e7;border:1px solid #ddc893;border-radius:9px;font-size:13px;line-height:1.7}
+.muted{font-size:13px;color:#5f7168;line-height:1.7}
+.button{display:block;width:100%;padding:12px;border:0;border-radius:9px;background:var(--green);color:white;font-weight:600;text-decoration:none;text-align:center;margin:7px 0;min-height:44px}
+.secondary{background:#e5eee9;color:#214738}
+.danger{background:#a13c43;color:white}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>.button{flex:1;min-width:125px}
+input,textarea{width:100%;padding:12px;border:1px solid #b7c7be;border-radius:8px;background:white;color:#23352f;display:block;margin-top:6px;font-size:16px}
+textarea{min-height:92px;resize:vertical;line-height:1.6}
+input:focus,textarea:focus{outline:2px solid #6d9988;outline-offset:1px}
+input:disabled,textarea:disabled{background:#f1f4f2;color:#52665c}
+label{display:block;font-size:14px;margin:12px 0}
+.link{padding:12px;background:#f1f4f2;border-radius:8px;word-break:break-all;font-size:13px;user-select:all}
+.status{font-size:13px;line-height:1.65;white-space:pre-wrap}
+.error{color:#aa2535}
+#workspace{height:100dvh}
+.topbar{height:52px;display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:var(--green);color:white;gap:10px}
+.topbar strong{font-size:15px}
+.topbar span{font-size:12px}
+.layout{display:grid;grid-template-columns:300px 1fr;height:calc(100dvh - 52px)}
+.aside{padding:12px;overflow:auto;background:#e2ebe5;border-right:1px solid #c8d7ce}
+.video-stage{height:220px;background:#111b17;border-radius:12px;position:relative;overflow:hidden}
+#remote-video{width:100%;height:100%;object-fit:contain}
+#self-video{position:absolute;width:26%;bottom:9px;right:9px;border:1px solid #ddd;border-radius:6px;background:#222}
+.video-label{position:absolute;top:8px;left:8px;color:white;background:#0009;padding:5px 8px;border-radius:6px;font-size:12px}
+.rec-banner{background:#a62436;color:white;padding:8px;border-radius:8px;margin:8px 0;font-size:13px}
+.waiting{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:15px;color:white;text-align:center;font-size:13px;pointer-events:none}
+.sheet-area{display:flex;flex-direction:column;min-height:0;min-width:0}
+.sheet-toolbar{padding:8px 12px;background:white;border-bottom:1px solid var(--border)}
+.navrow{display:flex;align-items:center;gap:8px}
+.navrow button{width:auto;margin:0;padding:8px 12px;min-height:38px}
+#position-label{flex:1;font-size:13px;text-align:center}
+#sync-label{margin-top:5px;font-size:12px;color:#557164}
+#sheet-scroll{flex:1;overflow:auto;overscroll-behavior:contain;padding:18px;scroll-behavior:auto;position:relative}
+.paper{max-width:760px;margin:auto}
+.sheet-title{padding:10px 4px 18px}
+.sheet-title p{margin:3px 0}
+.card{background:white;border:1px solid var(--border);border-radius:12px;padding:20px;margin:0 0 18px;position:relative;scroll-margin-top:12px}
+.card-header{padding:5px 0 12px;border-bottom:1px solid #e0e6e2;margin-bottom:12px;touch-action:pan-y;user-select:none}
+.card-header h2{margin:0}
+.card-header small{font-size:12px;color:#708277}
+.photo-frame{width:180px;height:240px;margin:12px auto;background:#e5ebe7;border:1px solid #9bb1a4;border-radius:8px;overflow:hidden;position:relative}
+.photo-frame video,.photo-frame img{width:100%;height:100%;object-fit:cover}
+.photo-frame .placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;color:#61796b;font-size:13px;pointer-events:none}
+.two-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.pointer-dot{position:absolute;width:22px;height:22px;border-radius:50%;background:#e72e44;border:3px solid white;box-shadow:0 0 0 3px #e72e4466;transform:translate(-50%,-50%);pointer-events:none;z-index:6}
+.pointer-dot span{position:absolute;top:24px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#a52434;color:white;padding:4px 8px;border-radius:6px;font-size:12px}
+.small-panel{background:white;padding:12px;border:1px solid var(--border);border-radius:10px;margin:10px 0}
+.segment{padding:10px;background:#f2f5f3;border-radius:8px;margin:8px 0;font-size:12px}
+.modal{position:fixed;inset:0;background:#092219b8;z-index:30;padding:16px;overflow:auto}
+.dialog{background:white;border-radius:14px;padding:22px;max-width:580px;margin:30px auto}
+.dialog video{width:100%;max-height:65dvh;background:#111}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:100;background:#183f31;color:white;padding:12px 16px;border-radius:10px;font-size:13px;width:max-content;max-width:92%}
+#test-output{font:12px/1.7 monospace;white-space:pre-wrap;background:#f1f4f2;padding:12px;max-height:300px;overflow:auto}
+.demo-tag{color:#ffc85c!important}
+@media(max-width:760px){
+  .layout{display:flex;flex-direction:column}
+  .aside{padding:8px;border:0;border-bottom:1px solid #c8d7ce;overflow:visible;flex:none}
+  .video-stage{height:145px;max-width:520px;margin:auto}
+  .aside .desktop-note{display:none}
+  .aside .small-panel{margin:6px 0;padding:8px}
+  .aside details:not([open]){margin-top:4px}
+  .aside details[open]{max-height:34dvh;overflow:auto}
+  .sheet-area{flex:1}
+  #sheet-scroll{padding:12px}
+  .card{padding:16px}
+  .topbar{height:48px}
+  .layout{height:calc(100dvh - 48px)}
+  .two-cols{grid-template-columns:1fr}
+  body.typing .video-stage{height:78px}
+  body.typing .aside>details{display:none}
+  .photo-frame{width:150px;height:200px}
+}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:white;color:black}
+  .topbar,.aside,.sheet-toolbar,.no-print,.pointer-dot,.modal,#toast,#demo-controls{display:none!important}
+  #workspace,.layout,.sheet-area,#sheet-scroll{display:block!important;height:auto!important;overflow:visible!important;padding:0!important}
+  .paper{max-width:none}
+  .card{border:0;border-bottom:1px solid #bbb;border-radius:0;padding:8px 0;margin-bottom:12px;break-inside:avoid}
+  .card-header small{display:none}
+  input,textarea{border:0;background:white!important;color:black!important;padding:4px 0;resize:none}
+  .two-cols{grid-template-columns:1fr 1fr}
+  .photo-frame{width:105px;height:140px}
+  .photo-frame video,.photo-frame .placeholder{display:none}
+}
 </style>
 </head>
 <body>
-<main>
-  <section class="scene" id="host-start">
-    <h1>リモート面接 v6</h1>
-    <div class="notice">
-      実演用です。架空の名前と、了承を得たテスト参加者を使ってください。
-      実際の入会面接にはまだ使用しないでください。
-    </div>
-    <label>相手の呼び名（任意・テスト用）
-      <input id="guest-name" maxlength="40" placeholder="例：テスト参加者">
+<section id="start-screen" class="screen start">
+  <h1>共同作成・会員登録シート v7</h1>
+  <div class="notice">実演用。架空の情報と、了承を得たテスト参加者を使ってください。実際の入会受付・本人確認用にはまだ使用しないでください。登録票や写真のサーバー保存機能はありません。</div>
+  <div class="box" id="host-start-box">
+    <label>相手の呼び名（案内用・任意）
+      <input id="invite-name" maxlength="40" placeholder="例：テスト参加者">
     </label>
-    <p class="note">録画は相手の映像と双方の音声です。担当者の映像は録画しません。</p>
-    <button class="btn" id="make-link">リンクを作る</button>
-    <p class="status" id="start-status" role="status"></p>
-  </section>
-
-  <section class="scene" id="host-send">
-    <h1>リンクを送る</h1>
-    <div class="notice">リンクを知る人は参加を申し込めます。公開せず、テスト相手だけに送ってください。入室は担当者が承認します。</div>
-    <div class="link" id="invite-link"></div>
+    <button class="button" id="make-invite">招待リンクを作る</button>
+    <button class="button secondary" id="start-demo">架空の情報でデモを見る（通話なし）</button>
+  </div>
+  <div class="box" id="guest-start-box" hidden>
+    <h2>応募者側で参加</h2>
+    <p class="muted">担当者が承認すると通話が始まります。シートの入力内容は担当者と共有されます。写真撮影と動画録画は、それぞれ別に了承を確認します。</p>
+    <button class="button" id="join">面談に参加</button>
+  </div>
+  <div class="box" id="invite-box" hidden>
+    <h2>相手に案内する</h2>
+    <div class="link" id="invite-url"></div>
     <div class="row">
-      <button class="btn green" id="send-line">LINEで案内</button>
-      <button class="btn" id="send-mail">メールで案内</button>
+      <button class="button" id="mail-open">メールで送る</button>
+      <button class="button secondary" id="line-open">LINEで案内</button>
     </div>
-    <button class="btn ghost" id="copy-link">リンクをコピー</button>
-    <button class="btn" id="host-begin">面談をはじめる</button>
-    <p class="note">相手も通常のブラウザで開いてください。LINE内ブラウザなどでは動作が異なることがあります。</p>
-    <p class="status" id="send-status" role="status"></p>
-  </section>
+    <button class="button secondary" id="copy-url">リンクをコピー</button>
+    <button class="button" id="host-begin">面談をはじめる</button>
+  </div>
+  <p id="start-status" class="status" role="status"></p>
+</section>
 
-  <section class="scene" id="host-call">
-    <h1>担当者側</h1>
-    <div class="video-wrap">
-      <video class="remote" id="host-remote" autoplay playsinline></video>
-      <div class="waiting" id="host-waiting">相手の参加を待っています…</div>
-      <div class="recmark" id="host-mark" hidden></div>
-      <video class="self" id="host-self" autoplay playsinline muted></video>
-    </div>
-    <button class="btn ghost" id="host-play-audio" hidden>相手の映像・音声を再生</button>
-    <section class="panel" id="admission" hidden>
-      <h2>参加の申し込みが届きました</h2>
-      <p class="note">予定したテスト相手か、別の連絡手段で確認してから承認してください。リンクだけでは本人確認になりません。</p>
-      <div class="row">
-        <button class="btn green" id="admit">入室を承認</button>
-        <button class="btn red" id="reject">承認しない</button>
+<section id="workspace" class="screen">
+  <header class="topbar"><strong>会員登録シート v7</strong><span id="role-label"></span></header>
+  <div class="layout">
+    <aside class="aside">
+      <div class="video-stage">
+        <video id="remote-video" autoplay playsinline></video>
+        <video id="self-video" autoplay playsinline muted></video>
+        <div class="video-label" id="video-label">面談</div>
+        <div class="waiting" id="waiting">接続を待っています</div>
+      </div>
+      <button id="play-remote" class="button secondary" hidden>相手の音声・映像を再生</button>
+      <div id="record-banner" class="rec-banner" hidden></div>
+      <section id="admission-panel" class="small-panel" hidden>
+        <strong>参加の申し込み</strong>
+        <p class="muted">予定した相手か、別の連絡手段でも確認してください。</p>
+        <div class="row"><button id="admit" class="button">入室承認</button><button id="reject" class="button danger">承認しない</button></div>
+      </section>
+      <section id="action-panel" class="small-panel" hidden>
+        <h2 id="action-title"></h2>
+        <p id="action-text" class="muted"></p>
+        <div class="row"><button id="action-yes" class="button">了承する</button><button id="action-no" class="button secondary">了承しない</button></div>
+      </section>
+      <button id="guest-stop-rec" class="button danger" hidden>録画停止を求める</button>
+      <details id="tools">
+        <summary>面談操作・保存</summary>
+        <div class="small-panel">
+          <p id="session-status" class="status" role="status"></p>
+          <p class="muted desktop-note">長押しは見出し・余白で。入力欄では通常の文字選択が使えます。</p>
+          <div id="host-tools">
+            <button id="request-record" class="button secondary" disabled>動画録画の了承を確認</button>
+            <button id="begin-record" class="button danger" hidden>了承済み・録画開始</button>
+            <button id="stop-record" class="button" hidden>録画停止・一時保持</button>
+            <button id="discard-record" class="button danger" hidden>録画を破棄して停止</button>
+            <div id="recordings"></div>
+            <button id="save-sheet" class="button secondary">登録シートをJSONで保存</button>
+            <button id="print-sheet" class="button secondary">登録シートを印刷・PDF</button>
+            <button id="save-log" class="button secondary">実演メモを保存</button>
+            <p class="muted">JSONには個人情報と採用写真が含まれます。保存先の管理が必要です。保存は手動で、完了は端末側で確認してください。</p>
+          </div>
+          <button id="end-session" class="button danger">終了・カメラとマイクを停止</button>
+        </div>
+      </details>
+    </aside>
+    <section class="sheet-area">
+      <div class="sheet-toolbar">
+        <div class="navrow">
+          <button class="button secondary" id="previous-card">‹ 前へ</button>
+          <span id="position-label">写真</span>
+          <button class="button secondary" id="next-card">次へ ›</button>
+        </div>
+        <div id="sync-label">接続すると、双方の操作で同じ欄に移動します。</div>
+      </div>
+      <div id="sheet-scroll">
+        <div class="paper">
+          <header class="sheet-title">
+            <h1>会員登録シート</h1>
+            <p class="muted">担当者と応募者が一緒に作る登録票</p>
+            <p id="sheet-demo-label" class="muted">実演用・正式な登録完了証明ではありません</p>
+          </header>
+          <section class="card" data-card="photo" id="card-photo">
+            <div class="card-header"><h2>写真</h2><small>この見出し・余白を長押しすると指示点を共有できます</small></div>
+            <div class="photo-frame">
+              <video id="photo-live" autoplay playsinline muted></video>
+              <img id="photo-image" alt="応募者が確認した登録用写真" hidden>
+              <div id="photo-placeholder" class="placeholder">接続すると、ここに応募者の映像が入ります</div>
+            </div>
+            <p id="photo-status" class="muted">未撮影。写真撮影は動画録画とは別の了承が必要です。</p>
+            <div id="photo-host-controls" class="no-print">
+              <button id="request-photo" class="button secondary" disabled>登録用写真の撮影をお願いする</button>
+              <button id="take-photo" class="button" hidden>了承済み・今の表情を撮る</button>
+              <button id="retake-photo" class="button secondary" hidden>撮り直しの了承を確認</button>
+            </div>
+            <div id="photo-guest-controls" class="no-print" hidden>
+              <p class="muted">写真を確認してください。採用前は登録用写真として確定しません。</p>
+              <div class="row"><button id="accept-photo" class="button">この写真でよい</button><button id="reject-photo" class="button secondary">撮り直してほしい</button></div>
+            </div>
+          </section>
+          <section class="card" data-card="basic" id="card-basic">
+            <div class="card-header"><h2>基本情報</h2><small>応募者が入力。担当者には入力内容が反映されます</small></div>
+            <div class="two-cols">
+              <label>名前<input data-basic="name" maxlength="80" autocomplete="off"></label>
+              <label>年齢<input data-basic="age" inputmode="numeric" maxlength="3" autocomplete="off"></label>
+            </div>
+            <label>住所<textarea data-basic="address" maxlength="300" autocomplete="off"></textarea></label>
+            <label>メールアドレス<input data-basic="email" type="email" maxlength="200" autocomplete="off"></label>
+            <label>電話番号<input data-basic="phone" type="tel" maxlength="40" autocomplete="off"></label>
+            <p class="muted no-print" id="basic-help">応募者が入力する欄です。内容の訂正は本人と相談してください。</p>
+          </section>
+          <div id="free-cards"></div>
+          <div class="no-print" id="add-card-panel"><button id="add-card" class="button secondary">空の項目を追加</button></div>
+          <section class="card" data-card="review" id="card-review">
+            <div class="card-header"><h2>最終確認</h2><small>写真・入力内容を二人で見直します</small></div>
+            <p id="review-status" class="status">応募者の最終確認はまだです。</p>
+            <button id="confirm-sheet" class="button no-print">応募者：内容を確認しました</button>
+            <p class="muted">確認後に内容が変わった場合、最終確認は取り消されます。確認は正式な入会承認や本人確認を意味しません。</p>
+          </section>
+          <div id="demo-controls" class="box no-print" hidden>
+            <h2>デモ操作・架空情報のみ</h2>
+            <p class="muted">このモードは相手の通信を模擬します。本物の通話、写真撮影、2端末の動作試験ではありません。</p>
+            <div class="row">
+              <button id="demo-fill" class="button">架空の応募者の回答を反映</button>
+              <button id="demo-point" class="button secondary">相手の指示点を模擬</button>
+              <button id="demo-confirm" class="button secondary">相手の最終確認を模擬</button>
+            </div>
+            <button id="run-tests" class="button secondary">簡易テストを実行</button>
+            <pre id="test-output">未実行</pre>
+          </div>
+        </div>
       </div>
     </section>
-    <button class="btn ghost" id="copy-link-again">リンクをコピー</button>
-    <section class="panel" id="record-panel">
-      <h2>録画</h2>
-      <p class="note">
-        相手の映像＋双方の音声。録画ごとに相手の了承を確認します。
-        データはこのブラウザで一時保持し、必要な場合だけ担当者端末へ保存します。
-      </p>
-      <div class="badge" id="host-record-state" role="status">録画していません</div>
-      <button class="btn" id="request-consent" disabled>相手に録画の了承を確認</button>
-      <button class="btn red" id="record-start" hidden>了承済み・録画をはじめる</button>
-      <div class="row" id="record-stop-row" hidden>
-        <button class="btn" id="record-stop">録画停止・一時保持</button>
-        <button class="btn red" id="record-discard">破棄して停止</button>
-      </div>
-    </section>
-    <p class="status" id="host-status" role="status"></p>
-    <button class="btn red" id="host-end">面談を終わる</button>
-    <section class="panel">
-      <h2>一時保持中の録画</h2>
-      <p class="note">
-        端末への保存前に、このページを閉じる・再読み込みする・ブラウザが終了すると失われます。
-        「端末に保存」は保存操作を開始するだけです。保存先のファイルを必ず確認してください。
-        このアプリの削除では、端末に保存済みのコピーは消せません。
-      </p>
-      <div id="segments"><p class="note">まだありません。</p></div>
-      <button class="btn ghost" id="save-memo" disabled>実演メモを端末に保存</button>
-    </section>
-    <button class="btn ghost" id="host-new" hidden>新しい面談を準備</button>
-  </section>
+  </div>
+</section>
 
-  <section class="scene" id="guest-start">
-    <h1>面談に参加</h1>
-    <div class="notice">これは実演用の面接アプリです。実際の入会面接ではありません。</div>
-    <p>参加ボタンを押すと、カメラとマイクの許可を求めます。担当者が入室を承認すると通話が始まります。</p>
-    <p class="note">参加しただけでは録画しません。録画する場合は、その都度了承を確認します。</p>
-    <button class="btn" id="guest-join">面談に参加する</button>
-    <p class="status" id="guest-start-status" role="status"></p>
-  </section>
+<section id="ended-screen" class="screen start">
+  <h1>面談を終了しました</h1>
+  <p id="ended-message"></p>
+  <p class="muted">このページが取得したカメラとマイクの停止処理を行いました。担当者の保存済みファイルは自動削除されません。</p>
+  <button class="button" id="reload">ページを開き直す</button>
+</section>
 
-  <section class="scene" id="guest-call">
-    <h1>参加者側</h1>
-    <div class="video-wrap">
-      <video class="remote" id="guest-remote" autoplay playsinline></video>
-      <div class="waiting" id="guest-waiting">担当者の準備・承認を待っています…</div>
-      <div class="recmark" id="guest-mark" hidden></div>
-      <video class="self" id="guest-self" autoplay playsinline muted></video>
-    </div>
-    <button class="btn ghost" id="guest-play-audio" hidden>担当者の映像・音声を再生</button>
-    <div class="badge" id="guest-record-state" role="status">録画していません</div>
-    <section class="panel" id="consent-panel" hidden>
-      <h2>録画してよいですか？</h2>
-      <p id="consent-description"></p>
-      <div class="row">
-        <button class="btn green" id="consent-yes">今回の録画に了承する</button>
-        <button class="btn ghost" id="consent-no">了承しない</button>
-      </div>
-    </section>
-    <button class="btn red" id="guest-stop-record" hidden>録画の停止を求める</button>
-    <p class="status" id="guest-status" role="status"></p>
-    <button class="btn red" id="guest-end">退出・カメラとマイクを停止</button>
+<div class="modal" id="mail-modal" hidden>
+  <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="mail-title">
+    <h2 id="mail-title">メールで案内</h2>
+    <label>宛先（任意）<input id="mail-to" type="email" autocomplete="off"></label>
+    <a id="gmail-link" class="button" target="_blank" rel="noopener noreferrer">Gmailで作成画面を開く</a>
+    <a id="mail-app-link" class="button secondary">PCのメールアプリで開く</a>
+    <button id="copy-mail" class="button secondary">案内文をコピー</button>
+    <label>件名<input id="mail-subject" readonly></label>
+    <label>本文<textarea id="mail-body" readonly></textarea></label>
+    <p class="muted">メールの送信はメール画面で行います。開かない場合は本文をコピーしてください。</p>
+    <button id="close-mail" class="button secondary">閉じる</button>
   </section>
-
-  <section class="scene" id="guest-ended">
-    <h1>面談を終了しました</h1>
-    <p id="guest-ended-text">このページが取得したカメラとマイクの停止処理を行いました。</p>
-    <p class="note">録画の一時保持分と、担当者が端末に保存したコピーは別物です。保存済みコピーの削除は担当者に確認してください。</p>
-    <button class="btn ghost" id="guest-retry">同じリンクで参加し直す</button>
-  </section>
-</main>
-
-<div class="overlay" id="overlay" hidden>
-  <p class="note">通話中の再生では、担当者のマイクと通話相手の再生音を一時的にミュートします。</p>
-  <video id="playback" controls playsinline></video>
-  <button class="btn ghost" id="close-playback">再生を閉じる</button>
 </div>
-<div class="toast" id="toast" hidden role="status"></div>
+<div class="modal" id="play-modal" hidden>
+  <section class="dialog">
+    <h2>録画の再生</h2>
+    <p class="muted">通話中は担当者のマイクと相手の再生音を一時ミュートします。</p>
+    <video id="playback" controls playsinline></video>
+    <button id="close-play" class="button secondary">閉じる</button>
+  </section>
+</div>
+<div id="toast" hidden role="status"></div>
 
 <script>
 (() => {
   "use strict";
   const $ = id => document.getElementById(id);
-  const params = new URLSearchParams(location.hash.slice(1));
-  const room = params.get("room") || "";
-  const token = params.get("token") || "";
-  const guestMode = params.has("room");
-  const PREFIX = "awmensetsu-v6-";
-  const POLICY = "実演の動作確認のため、あなたの映像と双方の音声を録画します。担当者の映像は録画しません。録画は担当者のブラウザ内で一時保持し、必要な場合は担当者の端末へ手動保存します。このアプリから録画をサーバーへアップロードする機能はありません。実演中に外部共有せず、保存したテスト録画は実演終了後に担当者が削除します。保存済みコピーの削除は担当者の操作が必要です。了承しなくても通話できます。途中で停止を求めることもできます。";
-  const MAX_BYTES = 100 * 1024 * 1024;
-  const MAX_MS = 10 * 60 * 1000;
-  const MAX_SEGMENTS = 10;
-  let peer = null, local = null, remote = null, data = null, mediaCall = null;
-  let active = false, admitted = false, ending = false, starting = false;
-  let candidate = null, candidateTimer = null;
-  let retryTimer = null, attempts = 0, generation = 0;
-  let healthTimer = null, lastSeen = 0, connectionTimer = null;
-  let consentId = "", consentAt = 0, consentTimer = null, guestConsentId = "";
-  let rec = null, recTimer = null, recordState = "idle";
-  let armResolve = null, armTimer = null, armId = "";
-  let segments = [], memoEvents = [];
-  let alias = "", inviteLink = "", hostRoom = "", hostToken = "";
-  let playbackMute = null, toastTimer = null;
+  const hash = new URLSearchParams(location.hash.slice(1));
+  const guest = hash.has("room");
+  const PREFIX = "awmensetsu-v7-";
+  const BASIC = ["name","age","address","email","phone"];
+  const PHOTO_POLICY = "登録シートの写真欄に使う静止画を1枚撮影します。撮影後にあなたが確認し、採用または撮り直しを選べます。写真は担当者とあなたの画面に表示されます。担当者が手動保存した場合は登録シートのJSONにも含まれます。テスト写真は実演終了後に担当者が削除します。動画録画への了承とは別です。";
+  const REC_POLICY = "実演確認のため、応募者の映像と双方の音声を録画します。担当者の映像は録画しません。担当者のブラウザ内で一時保持し、必要な場合だけ端末に手動保存します。保存済みコピーはアプリから自動削除できません。テスト録画は実演終了後に担当者が削除します。途中で停止を求められます。";
+  let demo = false, room = "", token = "", invite = "", alias = "";
+  let peer = null, data = null, call = null, local = null, remote = null;
+  let candidate = null, candidateValid = false, candidateTimer = null;
+  let active = false, admitted = false, ended = false, starting = false;
+  let retries = 0, retryTimer = null, connectTimer = null, peerTimer = null, gen = 0;
+  let healthTimer = null, lastSeen = 0;
+  let action = null, photoPermit = "", photoPermitTimer = null;
+  let recordPermit = "", recordPermitTimer = null;
+  let actionTimer = null, armAck = null, armTimer = null;
+  let preparingRecord = false, recordEpoch = 0, recorderSession = null, recordTimer = null;
+  let guestRecPhase = "idle", guestRecPermit = "", guestStopTimer = null;
+  let recordings = [], log = [], muteRestore = null;
+  let scrollIgnoreUntil = 0, localIntentUntil = 0, scrollTimer = null, syncLock = null, lastView = {id:"photo",ratio:0};
+  let press = null, pressTimer = null, pointTimer = null, toastTimer = null;
+  let state = initialState();
 
+  function initialState() {
+    return {
+      revision:0,
+      basic:{name:"",age:"",address:"",email:"",phone:""},
+      rows:[1,2,3].map(i => ({id:"free-"+i,label:"",value:""})),
+      photo:{data:"",status:"empty",id:""},
+      confirmed:false
+    };
+  }
+  function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
   function show(id) {
-    document.querySelectorAll(".scene").forEach(el => el.classList.remove("on"));
+    document.querySelectorAll(".screen").forEach(el => el.classList.remove("on"));
     $(id).classList.add("on");
   }
-  function status(id, text, error = false) {
-    $(id).textContent = text;
-    $(id).classList.toggle("error", error);
+  function setStatus(text,error=false) {
+    const el = $("workspace").classList.contains("on") ? $("session-status") : $("start-status");
+    el.textContent = text; el.classList.toggle("error",error);
   }
   function toast(text) {
-    $("toast").textContent = text;
-    $("toast").hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => $("toast").hidden = true, 3500);
+    $("toast").textContent=text; $("toast").hidden=false;
+    clearTimeout(toastTimer); toastTimer=setTimeout(()=>$("toast").hidden=true,3500);
   }
-  function randomHex(bytes = 16) {
-    if (!globalThis.crypto?.getRandomValues) throw new Error("secure-random-unavailable");
-    return Array.from(crypto.getRandomValues(new Uint8Array(bytes)), n => n.toString(16).padStart(2, "0")).join("");
+  function uid(bytes=12) {
+    const arr = crypto.getRandomValues(new Uint8Array(bytes));
+    return Array.from(arr,n=>n.toString(16).padStart(2,"0")).join("");
   }
-  function duration(ms) {
-    const sec = Math.max(0, Math.floor(ms / 1000));
-    return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+  function note(text) {
+    log.push(new Date().toLocaleString("ja-JP")+"　"+text);
   }
-  function dateStamp(d = new Date()) {
-    const p = n => String(n).padStart(2, "0");
-    return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds());
-  }
-  function eventLog(text) {
-    memoEvents.push(new Date().toLocaleString("ja-JP") + "　" + text);
-    $("save-memo").disabled = false;
-  }
-  function send(msg, conn = data) {
+  function send(msg,conn=data) {
+    if (demo) { demoReceive(msg); return true; }
     if (!conn?.open) return false;
     try { conn.send(msg); return true; } catch (_) { return false; }
   }
-  function mediaError(err) {
-    if (!isSecureContext || !navigator.mediaDevices?.getUserMedia)
-      return "カメラ・マイクには通常HTTPSのページが必要です。現在の開き方を確認してください。";
-    if (err?.name === "NotAllowedError") return "カメラ・マイクを許可できませんでした。ブラウザの許可設定を確認してください。";
-    if (err?.name === "NotFoundError") return "使用できるカメラ・マイクが見つかりません。";
-    if (err?.name === "NotReadableError") return "カメラ・マイクを使用できません。他のアプリが使っていないか確認してください。";
-    return "カメラ・マイクまたは接続の準備に失敗しました。通信とブラウザ設定を確認してください。";
+  function stopTracks(stream) {
+    stream?.getTracks().forEach(t=>{try{t.stop();}catch(_){}});
   }
-  async function getMedia() {
-    if (!navigator.mediaDevices?.getUserMedia) throw new Error("media-unavailable");
-    return navigator.mediaDevices.getUserMedia({video: true, audio: true});
+  function attach(id,stream,muted=false) {
+    const el=$(id); el.srcObject=stream; el.muted=muted;
+    el.play().catch(()=>{if(id==="remote-video")$("play-remote").hidden=false;});
   }
-  function stopStream(stream) {
-    stream?.getTracks().forEach(track => { try { track.stop(); } catch (_) {} });
+  function fmt(ms) {
+    const s=Math.max(0,Math.floor(ms/1000));
+    return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
   }
-  function attachVideo(id, stream, fallback) {
-    const video = $(id);
-    video.srcObject = stream;
-    video.play().then(() => { if (fallback) $(fallback).hidden = true; })
-      .catch(() => { if (fallback) $(fallback).hidden = false; });
+  function stamp() { return new Date().toISOString().replace(/[:.]/g,"-"); }
+  function saveBlob(blob,name) {
+    const url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+    toast("保存操作を開始しました。端末の保存先を確認してください。");
   }
-  function playRemote(id, fallback) {
-    $(id).play().then(() => $(fallback).hidden = true)
-      .catch(() => toast("再生できません。端末の音量とブラウザを確認してください。"));
-  }
-  $("host-play-audio").onclick = () => playRemote("host-remote", "host-play-audio");
-  $("guest-play-audio").onclick = () => playRemote("guest-remote", "guest-play-audio");
-
-  function saveFile(blob, filename) {
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    a.textContent = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 60000);
-    toast("保存操作を開始しました。端末側の保存先を確認してください。");
-  }
-  async function copyInvite() {
-    try {
-      if (!navigator.clipboard?.writeText) throw new Error("clipboard");
-      await navigator.clipboard.writeText(inviteLink);
-      toast("リンクをコピーしました");
-    } catch (_) {
-      toast("コピーできませんでした。表示されたリンクを長押ししてコピーしてください。");
+  async function copyText(text,area) {
+    try { await navigator.clipboard.writeText(text); toast("コピーしました"); return; }
+    catch (_) {}
+    if(area) {
+      area.value=text;area.focus();area.select();
+      try {if(document.execCommand("copy")){toast("コピーしました");return;}}catch(_){}
     }
-  }
-  function inviteText() {
-    return (alias ? alias + "さん、" : "") +
-      "テスト面談のご案内です。通常のブラウザでリンクを開き、時間になったら参加してください。\n" + inviteLink;
+    toast("自動コピーできません。表示された文字を選択してコピーしてください。");
   }
 
-  function setHostRecord(text, red = false) {
-    $("host-record-state").textContent = text;
-    $("host-record-state").classList.toggle("rec", red);
+  // 登録データの正本は担当者側。入力項目と回答の担当を分ける。
+  function applyOperation(target,op,role) {
+    if(!op || typeof op.kind!=="string")return false;
+    if(op.kind==="basic") {
+      if(role!=="guest"||!BASIC.includes(op.key)||typeof op.value!=="string")return false;
+      target.basic[op.key]=op.value.slice(0,op.key==="address"?300:op.key==="age"?3:200);
+    } else if(op.kind==="row-value") {
+      const row=target.rows.find(r=>r.id===op.id);
+      if(role!=="guest"||!row||typeof op.value!=="string")return false;
+      row.value=op.value.slice(0,1500);
+    } else if(op.kind==="row-label") {
+      const row=target.rows.find(r=>r.id===op.id);
+      if(role!=="host"||!row||typeof op.value!=="string")return false;
+      row.label=op.value.slice(0,100);
+    } else if(op.kind==="add-row") {
+      if(role!=="host"||target.rows.length>=12||typeof op.id!=="string"||!/^free-[a-z0-9-]+$/.test(op.id)||target.rows.some(r=>r.id===op.id))return false;
+      target.rows.push({id:op.id,label:"",value:""});
+    } else if(op.kind==="confirm") {
+      if(role!=="guest")return false;
+      target.confirmed=true;target.revision++;return true;
+    } else return false;
+    target.confirmed=false;target.revision++;return true;
   }
-  function setGuestRecord(text, red = false) {
-    $("guest-record-state").textContent = text;
-    $("guest-record-state").classList.toggle("rec", red);
-    $("guest-mark").hidden = !red;
-    $("guest-mark").textContent = text;
+  function commit(op,role) {
+    if(!applyOperation(state,op,role))return false;
+    renderState();
+    if(!demo)send({t:"sheet-state",state});
+    return true;
   }
-  function updateControls() {
-    if (guestMode) return;
-    $("request-consent").disabled = !active || !data?.open || ending ||
-      recordState !== "idle" || segments.length >= MAX_SEGMENTS;
-    $("record-start").hidden = !(recordState === "approved" && active && !ending);
-    $("record-stop-row").hidden = !rec || rec.recorder.state !== "recording";
-    renderSegments();
+  function submit(op) {
+    if(ended)return;
+    if(guest) {
+      applyOperation(state,op,"guest");renderState();
+      if(!send({t:"sheet-op",op}))toast("入力を送れません。接続を確認してください。");
+    } else commit(op,"host");
   }
-  function clearConsent() {
-    clearTimeout(consentTimer);
-    consentTimer = null;
-    consentId = "";
-    consentAt = 0;
+  function setInput(el,value) {
+    if(el.value===value)return;
+    const focused=document.activeElement===el;
+    const start=focused?el.selectionStart:null,end=focused?el.selectionEnd:null;
+    el.value=value;
+    if(focused&&start!==null)try{el.setSelectionRange(Math.min(start,value.length),Math.min(end,value.length));}catch(_){}
   }
-  function sendRecordState() {
-    send({
-      t: "record-state",
-      state: rec?.recorder.state === "recording" ? "recording" : recordState === "arming" ? "arming" : "idle",
-      elapsed: rec ? Date.now() - rec.startedAt : 0
+  function renderRows() {
+    const box=$("free-cards");
+    const ids=state.rows.map(r=>r.id).join(",");
+    if(box.dataset.ids===ids)return;
+    box.dataset.ids=ids;box.replaceChildren();
+    state.rows.forEach((row,index)=>{
+      const card=document.createElement("section");
+      card.className="card";card.dataset.card=row.id;card.id="card-"+row.id;
+      const head=document.createElement("div");head.className="card-header";
+      const title=document.createElement("h2");title.textContent="自由項目 "+(index+1);
+      const small=document.createElement("small");small.textContent="見出し・余白を長押しして指示点を共有";
+      head.append(title,small);
+      const label=document.createElement("label");label.textContent="項目名（担当者が記入）";
+      const input=document.createElement("input");input.maxLength=100;input.dataset.rowLabel=row.id;
+      input.placeholder="空欄：社長が項目名を決めます";
+      input.oninput=()=>submit({kind:"row-label",id:row.id,value:input.value});
+      label.append(input);
+      const answerLabel=document.createElement("label");answerLabel.textContent="回答（応募者が記入）";
+      const answer=document.createElement("textarea");answer.maxLength=1500;answer.dataset.rowValue=row.id;
+      answer.placeholder="ここに応募者が記入します";
+      answer.oninput=()=>submit({kind:"row-value",id:row.id,value:answer.value});
+      answerLabel.append(answer);
+      card.append(head,label,answerLabel);box.append(card);
     });
   }
-  function startHealth() {
-    clearInterval(healthTimer);
-    lastSeen = Date.now();
-    healthTimer = setInterval(() => {
-      if (ending || !admitted) return;
-      send({t: "ping"});
-      if (!guestMode) sendRecordState();
-      if (Date.now() - lastSeen > 15000) {
-        if (guestMode) setGuestRecord("通信状態不明・安全のため退出します", true);
-        endSession("通信の応答が途切れたため面談を終了しました。", true);
-      }
-    }, 2000);
-  }
-  function bindMedia(call) {
-    mediaCall = call;
-    call.on("stream", stream => {
-      if (ending || mediaCall !== call) return;
-      remote = stream;
-      active = true;
-      clearTimeout(connectionTimer);
-      attachVideo(guestMode ? "guest-remote" : "host-remote", stream,
-        guestMode ? "guest-play-audio" : "host-play-audio");
-      $(guestMode ? "guest-waiting" : "host-waiting").hidden = true;
-      status(guestMode ? "guest-status" : "host-status", "つながりました。まだ録画していません。");
-      stream.getTracks().forEach(track => track.addEventListener("ended", () => {
-        if (!ending) endSession("相手の映像・音声が終了したため面談を終了しました。", true);
-      }, {once:true}));
-      if (!guestMode) eventLog("通話接続");
-      updateControls();
+  function renderState() {
+    renderRows();
+    document.querySelectorAll("[data-basic]").forEach(el=>{
+      setInput(el,state.basic[el.dataset.basic]||"");
+      el.disabled=(!guest&&!demo)||ended||(!active&&!demo);
     });
-    call.on("close", () => {
-      if (!ending && mediaCall === call) endSession("相手との通話が終了しました。", true);
+    document.querySelectorAll("[data-row-label]").forEach(el=>{
+      const row=state.rows.find(r=>r.id===el.dataset.rowLabel);
+      setInput(el,row.label);el.disabled=guest||ended;
     });
-    call.on("error", () => {
-      if (!ending && mediaCall === call) endSession("通話で問題が起きたため終了しました。", true);
+    document.querySelectorAll("[data-row-value]").forEach(el=>{
+      const row=state.rows.find(r=>r.id===el.dataset.rowValue);
+      setInput(el,row.value);el.disabled=(!guest&&!demo)||ended||(!active&&!demo);
     });
+    $("add-card-panel").hidden=guest;
+    $("add-card").disabled=ended||state.rows.length>=12;
+    $("confirm-sheet").hidden=!guest;
+    $("confirm-sheet").disabled=!active||ended;
+    $("review-status").textContent=state.confirmed?
+      "応募者が現在の内容を確認しました。正式な入会承認ではありません。":
+      "応募者の最終確認はまだです。変更後は再確認してください。";
+    const hasPhoto=!!state.photo.data;
+    $("photo-image").hidden=!hasPhoto;
+    if(hasPhoto)$("photo-image").src=state.photo.data;
+    else $("photo-image").removeAttribute("src");
+    $("photo-live").hidden=hasPhoto;
+    $("photo-placeholder").hidden=hasPhoto||!!(guest?local:remote)||demo;
+    $("photo-status").textContent=state.photo.status==="accepted"?
+      "応募者が確認して採用した写真です。":
+      state.photo.status==="pending"?"撮影候補です。応募者の確認待ち。":
+      state.photo.status==="rejected"?"撮り直し希望。前の候補は破棄しました。":
+      "未撮影。写真撮影は動画録画とは別の了承が必要です。";
+    $("photo-guest-controls").hidden=!guest||state.photo.status!=="pending";
+    $("photo-host-controls").hidden=guest;
+    $("retake-photo").hidden=guest||!hasPhoto;
+    $("request-photo").disabled=(!active&&!demo)||ended||!!action||state.photo.status==="pending";
+    $("retake-photo").disabled=(!active&&!demo)||ended||!!action;
+    $("take-photo").hidden=guest||!photoPermit||ended;
+    $("request-record").disabled=!active||demo||ended||!!action||!!recorderSession||preparingRecord||recordings.length>=8;
+    $("begin-record").hidden=guest||!recordPermit||!!recorderSession||preparingRecord||ended;
+    updatePosition();
   }
-  function connectionDeadline() {
-    clearTimeout(connectionTimer);
-    connectionTimer = setTimeout(() => {
-      if (!active && !ending) endSession(
-        "映像・音声がつながりませんでした。ブラウザや回線を変えるか、別の通話手段を使ってください。", true);
-    }, 30000);
-  }
+  document.querySelectorAll("[data-basic]").forEach(el=>{
+    el.oninput=()=>{
+      if(demo)commit({kind:"basic",key:el.dataset.basic,value:el.value},"guest");
+      else submit({kind:"basic",key:el.dataset.basic,value:el.value});
+    };
+  });
+  $("add-card").onclick=()=>submit({kind:"add-row",id:"free-"+uid(5)});
+  $("confirm-sheet").onclick=()=>{submit({kind:"confirm"});note("応募者が最終確認");};
 
-  async function endSession(message, notify = true) {
-    if (ending) return;
-    ending = true;
-    active = false;
-    admitted = false;
-    generation++;
-    clearTimeout(retryTimer);
-    clearTimeout(connectionTimer);
-    clearTimeout(candidateTimer);
-    clearInterval(healthTimer);
-    clearTimeout(consentTimer);
-    if (notify) send({t:"end", message:"相手が面談を終了しました。"});
-    if (candidate && candidate !== data) {
-      send({t:"denied", message:"担当者が面談を終了しました。"}, candidate);
-      try { candidate.close(); } catch (_) {}
+  // 画面同期：ピクセル位置ではなく、同じカードとカード内の割合。
+  function cards() { return Array.from(document.querySelectorAll(".card[data-card]")); }
+  function currentView() {
+    const pane=$("sheet-scroll"),top=pane.getBoundingClientRect().top+12;
+    const list=cards();
+    let selected=list[0];
+    for(const c of list) {
+      if(c.getBoundingClientRect().top<=top)selected=c;
+      else break;
     }
-    candidate = null;
-    closePlayback();
-    cancelArm();
-    clearConsent();
-    $("admission").hidden = true;
-    $("consent-panel").hidden = true;
-    $("guest-stop-record").hidden = true;
-    const finalizing = stopRecording(false);
-    // 自分のカメラ・マイクは通信破棄に任せず、必ず明示停止する。
-    stopStream(local);
-    stopStream(remote);
-    local = null;
-    remote = null;
-    ["host-self","host-remote","guest-self","guest-remote"].forEach(id => {
-      $(id).pause();
-      $(id).srcObject = null;
-    });
-    try { mediaCall?.close(); } catch (_) {}
-    try { data?.close(); } catch (_) {}
-    try { peer?.destroy(); } catch (_) {}
-    mediaCall = null;
-    data = null;
-    peer = null;
-    recordState = "idle";
-    if (guestMode) {
-      setGuestRecord("録画していません");
-      $("guest-ended-text").textContent = message + " このページが取得したカメラとマイクの停止処理を行いました。";
-      show("guest-ended");
-    } else {
-      $("host-end").disabled = true;
-      $("host-new").hidden = false;
-      $("copy-link-again").disabled = true;
-      $("host-waiting").hidden = false;
-      $("host-waiting").textContent = "面談終了";
-      status("host-status", message + " カメラとマイクの停止処理を行いました。");
-      eventLog("面談終了：" + message);
-      updateControls();
-    }
-    await finalizing;
-    if (!guestMode) {
-      setHostRecord("録画していません");
-      status("host-status", message + " 残す録画は端末に保存し、保存先で再生を確認してください。");
-      updateControls();
-    }
+    if(!selected)return{id:"photo",ratio:0};
+    const rect=selected.getBoundingClientRect();
+    return{id:selected.dataset.card,ratio:Math.max(0,Math.min(1,(top-rect.top)/Math.max(1,rect.height)))};
   }
-
-  // ---------- 担当者 ----------
-  $("make-link").onclick = () => {
-    try {
-      if (!globalThis.Peer) throw new Error("peerjs-unavailable");
-      hostRoom = randomHex();
-      hostToken = randomHex();
-      alias = $("guest-name").value.trim();
-      const url = new URL(location.href);
-      url.search = "";
-      url.hash = new URLSearchParams({room:hostRoom,token:hostToken}).toString();
-      inviteLink = url.href;
-      $("invite-link").textContent = inviteLink;
-      show("host-send");
-    } catch (_) {
-      status("start-status", "リンクを作れませんでした。通常のブラウザと通信状況を確認してください。", true);
-    }
-  };
-  $("copy-link").onclick = copyInvite;
-  $("copy-link-again").onclick = copyInvite;
-  $("send-line").onclick = () =>
-    window.open("https://line.me/R/share?text=" + encodeURIComponent(inviteText()), "_blank", "noopener,noreferrer");
-  $("send-mail").onclick = () =>
-    location.href = "mailto:?subject=" + encodeURIComponent("テスト面談のご案内") +
-      "&body=" + encodeURIComponent(inviteText());
-
-  $("host-begin").onclick = async () => {
-    if (starting || peer) return;
-    starting = true;
-    ending = false;
-    $("host-begin").disabled = true;
-    status("send-status", "カメラ・マイクと接続を準備しています…");
-    try {
-      local = await getMedia();
-      if (ending) { stopStream(local); return; }
-      peer = new Peer(PREFIX + hostRoom);
-      const thisPeer = peer;
-      const openTimeout = setTimeout(() => {
-        if (peer === thisPeer && !thisPeer.open) {
-          stopStream(local);
-          local = null;
-          thisPeer.destroy();
-          peer = null;
-          starting = false;
-          $("host-begin").disabled = false;
-          status("send-status", "接続サービスにつながりませんでした。通信を確認して再試行してください。", true);
-        }
-      }, 20000);
-      peer.on("open", () => {
-        clearTimeout(openTimeout);
-        starting = false;
-        attachVideo("host-self", local);
-        show("host-call");
-        eventLog("担当者側開始");
-        status("host-status", "参加の申し込みを待っています。");
-        updateControls();
-      });
-      peer.on("connection", conn => {
-        if (ending || candidate || admitted) {
-          conn.on("open", () => {
-            send({t:"denied", message:"別の参加者が接続中、または面談終了済みです。"}, conn);
-            setTimeout(() => conn.close(), 300);
-          });
-          return;
-        }
-        candidate = conn;
-        let validated = false;
-        candidateTimer = setTimeout(() => {
-          if (candidate === conn && !admitted) {
-            send({t:"denied",message:"承認待ちが時間切れになりました。"}, conn);
-            conn.close();
-            candidate = null;
-            $("admission").hidden = true;
-          }
-        }, 120000);
-        conn.on("data", msg => {
-          if (!msg || typeof msg.t !== "string") return;
-          if (!validated) {
-            if (msg.t !== "hello" || msg.token !== hostToken) {
-              send({t:"denied",message:"招待情報を確認できませんでした。"}, conn);
-              setTimeout(() => conn.close(), 100);
-              return;
-            }
-            validated = true;
-            $("admission").hidden = false;
-            status("host-status", "予定した相手か確認し、入室を承認してください。");
-            return;
-          }
-          if (conn === data) handleData(msg);
-        });
-        conn.on("close", () => {
-          if (candidate === conn) {
-            candidate = null;
-            clearTimeout(candidateTimer);
-            $("admission").hidden = true;
-          }
-          if (data === conn && !ending)
-            endSession("録画状態を伝える通信が切れたため面談を終了しました。", false);
-        });
-        conn.on("error", () => {
-          if (data === conn && !ending) endSession("参加者との通信で問題が起きました。", true);
-          else {
-            if (candidate === conn) {
-              candidate = null;
-              clearTimeout(candidateTimer);
-              $("admission").hidden = true;
-            }
-            try { conn.close(); } catch (_) {}
-          }
-        });
-        conn._validated = () => validated;
-      });
-      peer.on("call", call => {
-        // 入室承認済みのデータ接続と同じPeerからの通話だけ応答する。
-        if (!admitted || !data?.open || call.peer !== data.peer || mediaCall || ending) {
-          call.close();
-          return;
-        }
-        bindMedia(call);
-        call.answer(local);
-        connectionDeadline();
-      });
-      peer.on("error", err => {
-        clearTimeout(openTimeout);
-        if (!thisPeer.open && !ending) {
-          stopStream(local);
-          local = null;
-          thisPeer.destroy();
-          peer = null;
-          starting = false;
-          $("host-begin").disabled = false;
-          status("send-status", "接続準備に失敗しました（" + err.type + "）。", true);
-        } else if (!ending) endSession("接続で問題が起きました（" + err.type + "）。", true);
-      });
-      peer.on("disconnected", () => {
-        if (!ending) endSession("接続サービスとの通信が切れました。", true);
-      });
-    } catch (err) {
-      stopStream(local);
-      local = null;
-      try { peer?.destroy(); } catch (_) {}
-      peer = null;
-      starting = false;
-      $("host-begin").disabled = false;
-      status("send-status", mediaError(err), true);
-    }
-  };
-
-  $("admit").onclick = () => {
-    if (!candidate?.open || !candidate._validated?.() || admitted || ending) return;
-    data = candidate;
-    candidate = null;
-    admitted = true;
-    clearTimeout(candidateTimer);
-    $("admission").hidden = true;
-    $("copy-link-again").disabled = true;
-    eventLog("入室承認");
-    send({t:"admitted"});
-    startHealth();
-    connectionDeadline();
-    status("host-status", "入室を承認しました。映像・音声を接続しています…");
-  };
-  $("reject").onclick = () => {
-    const conn = candidate;
-    if (!conn) return;
-    send({t:"denied",message:"担当者が入室を承認しませんでした。"}, conn);
-    candidate = null;
-    clearTimeout(candidateTimer);
-    $("admission").hidden = true;
-    setTimeout(() => { try { conn.close(); } catch (_) {} }, 300);
-    status("host-status", "入室を承認しませんでした。次の参加を待っています。");
-  };
-  $("host-end").onclick = () => {
-    if (confirm("面談を終了し、カメラとマイクを停止しますか？\n録画中なら停止して一時保持します。"))
-      endSession("担当者が面談を終了しました。");
-  };
-  $("host-new").onclick = () => {
-    if (segments.length && !confirm("一時保持中の録画は失われます。端末への保存を確認しましたか？")) return;
-    location.href = location.href.split("#")[0];
-    if (!location.hash) location.reload();
-  };
-
-  // ---------- 録画 ----------
-  $("request-consent").onclick = () => {
-    if (!active || !data?.open || recordState !== "idle") return;
-    consentId = randomHex(12);
-    recordState = "waiting-consent";
-    setHostRecord("相手の了承を待っています");
-    updateControls();
-    send({t:"consent-request",id:consentId,description:POLICY});
-    consentTimer = setTimeout(() => {
-      if (recordState !== "waiting-consent") return;
-      send({t:"consent-cancel",id:consentId});
-      clearConsent();
-      recordState = "idle";
-      setHostRecord("了承確認が時間切れになりました。録画していません。");
-      updateControls();
-    }, 90000);
-  };
-  function cancelArm() {
-    clearTimeout(armTimer);
-    armTimer = null;
-    if (armResolve) {
-      const resolve = armResolve;
-      armResolve = null;
-      resolve(false);
-    }
-    armId = "";
+  function validView(view) {
+    return view&&typeof view.id==="string"&&cards().some(c=>c.dataset.card===view.id)&&
+      Number.isFinite(view.ratio)&&view.ratio>=0&&view.ratio<=1;
   }
-  function armGuest(id) {
-    return new Promise(resolve => {
-      armId = id;
-      armResolve = resolve;
-      if (!send({t:"record-arm",id})) {
-        cancelArm();
-        return;
-      }
-      armTimer = setTimeout(cancelArm, 8000);
-    });
+  function moveTo(view) {
+    if(!validView(view))return;
+    const pane=$("sheet-scroll"),card=cards().find(c=>c.dataset.card===view.id);
+    const delta=card.getBoundingClientRect().top-pane.getBoundingClientRect().top-12;
+    scrollIgnoreUntil=Date.now()+350;
+    pane.scrollTop=Math.max(0,pane.scrollTop+delta+card.getBoundingClientRect().height*view.ratio);
+    lastView=view;updatePosition();
   }
-  function chooseMime() {
-    if (!globalThis.MediaRecorder) throw new Error("recorder-unavailable");
-    return ["video/webm;codecs=vp8,opus","video/webm","video/mp4"]
-      .find(type => MediaRecorder.isTypeSupported(type)) || "";
+  function leaseDecision(lock,actor,now) {
+    if(lock&&lock.until>now&&lock.actor!==actor)return{allowed:false,lock};
+    return{allowed:true,lock:{actor,until:now+900}};
   }
-  async function releaseMix(session) {
-    session.nodes?.forEach(node => { try { node.disconnect(); } catch (_) {} });
-    session.destination?.stream.getTracks().forEach(track => track.stop());
-    try { await session.context?.close(); } catch (_) {}
-  }
-  $("record-start").onclick = async () => {
-    if (!active || !data?.open || recordState !== "approved" || rec || ending) return;
-    const currentConsent = consentId;
-    const acceptedAt = consentAt;
-    recordState = "arming";
-    setHostRecord("録画を準備しています");
-    updateControls();
-    let session = null;
-    try {
-      const mime = chooseMime();
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) throw new Error("audio-mix-unavailable");
-      const videoTrack = remote?.getVideoTracks().find(t => t.readyState === "live");
-      if (!videoTrack || !remote?.getAudioTracks().some(t => t.readyState === "live") ||
-          !local?.getAudioTracks().some(t => t.readyState === "live"))
-        throw new Error("tracks-unavailable");
-      const context = new AudioCtx();
-      session = {context,nodes:[],destination:null,recorder:null};
-      await context.resume();
-      if (context.state !== "running") throw new Error("audio-context-suspended");
-      const destination = context.createMediaStreamDestination();
-      session.destination = destination;
-      const hostAudio = context.createMediaStreamSource(new MediaStream(local.getAudioTracks()));
-      const guestAudio = context.createMediaStreamSource(new MediaStream(remote.getAudioTracks()));
-      session.nodes = [hostAudio,guestAudio];
-      hostAudio.connect(destination);
-      guestAudio.connect(destination);
-      // 相手の映像トラックは共有参照。録画後の片付けでは停止しない。
-      const mixed = new MediaStream([videoTrack,...destination.stream.getAudioTracks()]);
-      const recorder = mime ? new MediaRecorder(mixed,{mimeType:mime}) : new MediaRecorder(mixed);
-      session.recorder = recorder;
-      if (ending || !active || consentId !== currentConsent) throw new Error("cancelled");
-      const acknowledged = await armGuest(currentConsent);
-      if (!acknowledged || ending || !active || !data?.open || consentId !== currentConsent)
-        throw new Error("record-display-not-confirmed");
-
-      session.chunks = [];
-      session.bytes = 0;
-      session.discard = false;
-      session.failed = false;
-      session.startedAt = Date.now();
-      session.consentAt = acceptedAt;
-      session.consentId = currentConsent;
-      session.finalized = false;
-      session.done = new Promise(resolve => session.resolveDone = resolve);
-      recorder.ondataavailable = event => {
-        if (!event.data?.size) return;
-        session.chunks.push(event.data);
-        session.bytes += event.data.size;
-        if (session.bytes >= MAX_BYTES && recorder.state === "recording") {
-          status("host-status", "録画の一時保持量の目安に達したため停止します。保存先を確認してください。");
-          stopRecording(false);
-        }
-      };
-      recorder.onerror = () => {
-        session.failed = true;
-        status("host-status", "録画エラーが発生しました。残ったデータがあっても正常な録画とは限りません。", true);
-        stopRecording(false);
-      };
-      recorder.onstop = () => finalizeRecording(session);
-      rec = session;
-      recorder.start(1000);
-      recordState = "recording";
-      $("host-mark").hidden = false;
-      $("host-mark").textContent = "● 録画中 0:00";
-      setHostRecord("● 録画中 0:00", true);
-      eventLog("録画開始・了承時刻：" + new Date(acceptedAt).toLocaleString("ja-JP"));
-      sendRecordState();
-      recTimer = setInterval(() => {
-        if (rec !== session) return;
-        const elapsed = Date.now() - session.startedAt;
-        const text = "● 録画中 " + duration(elapsed);
-        $("host-mark").textContent = text;
-        setHostRecord(text, true);
-        if (elapsed >= MAX_MS) {
-          status("host-status", "実演用の録画上限10分に達したため停止します。");
-          stopRecording(false);
-        }
-      }, 500);
-      updateControls();
-    } catch (_) {
-      cancelArm();
-      if (session?.recorder?.state === "recording") {
-        session.failed = true;
-        stopRecording(false);
-      } else {
-        if (rec === session) rec = null;
-        if (session) await releaseMix(session);
-        clearConsent();
-        recordState = "idle";
-        sendRecordState();
-        setHostRecord("録画を開始できませんでした。録画していません。");
-        if (!ending) status("host-status", "録画方式・音声の準備、または相手側への開始表示確認に失敗しました。通話のみの実演に切り替えてください。", true);
-        updateControls();
-      }
-    }
-  };
-  async function finalizeRecording(session) {
-    if (session.finalized) return;
-    session.finalized = true;
-    clearInterval(recTimer);
-    $("host-mark").hidden = true;
-    const blob = new Blob(session.chunks,{type:session.recorder.mimeType || "video/webm"});
-    const elapsed = Date.now() - session.startedAt;
-    if (rec === session) rec = null;
-    session.chunks = [];
-    clearConsent();
-    recordState = "idle";
-    await releaseMix(session);
-    if (!session.discard && blob.size) {
-      segments.push({
-        id:randomHex(6),blob,url:URL.createObjectURL(blob),
-        startedAt:session.startedAt,duration:elapsed,
-        consentAt:session.consentAt,failed:session.failed
-      });
-      eventLog("録画停止・ブラウザ内で一時保持" + (session.failed ? "（録画エラーあり）" : ""));
-      if (!ending) send({t:"record-result",result:"temporary",failed:session.failed});
-    } else {
-      eventLog(session.discard ? "録画停止・一時保持分を破棄" : "録画停止・データなし");
-      if (!ending) send({t:"record-result",result:session.discard ? "discarded" : "empty"});
-    }
-    sendRecordState();
-    setHostRecord("録画していません");
-    if (!ending) status("host-status", session.discard ?
-      "今回の録画の一時保持分を破棄しました。" :
-      blob.size ? "録画を一時保持しました。端末への保存はまだ確認されていません。" : "録画データがありません。", !blob.size && !session.discard);
-    updateControls();
-    session.resolveDone();
-  }
-  function stopRecording(discard = false) {
-    if (!rec) return Promise.resolve();
-    const session = rec;
-    if (discard) session.discard = true;
-    if (session.recorder.state !== "inactive") {
-      recordState = "stopping";
-      $("record-stop-row").hidden = true;
-      setHostRecord("録画を停止しています…", true);
-      try { session.recorder.stop(); }
-      catch (_) {
-        session.failed = true;
-        finalizeRecording(session);
-      }
-    }
-    return session.done;
-  }
-  $("record-stop").onclick = () => stopRecording(false);
-  $("record-discard").onclick = () => {
-    if (confirm("今回の録画を停止し、一時保持分を破棄しますか？")) stopRecording(true);
-  };
-  function renderSegments() {
-    const box = $("segments");
-    box.replaceChildren();
-    if (!segments.length) {
-      const p = document.createElement("p");
-      p.className = "note";
-      p.textContent = "まだありません。";
-      box.append(p);
+  function arbitrate(view,actor) {
+    if(!validView(view))return;
+    const decision=leaseDecision(syncLock,actor,Date.now());
+    syncLock=decision.lock;
+    if(!decision.allowed) {
+      if(actor==="guest")send({t:"view",view:lastView,actor:syncLock.actor});
+      else {moveTo(lastView);toast("相手が操作中です。少し待ってから動かしてください。");}
       return;
     }
-    segments.forEach((seg,index) => {
-      const div = document.createElement("div");
-      div.className = "seg";
-      const title = document.createElement("p");
-      title.textContent = (index+1) + "件目　" + new Date(seg.startedAt).toLocaleTimeString("ja-JP") +
-        "　" + duration(seg.duration) + "　" + (seg.blob.size / 1024 / 1024).toFixed(1) + "MB";
-      const note = document.createElement("p");
-      note.className = "note";
-      note.textContent = seg.failed ? "録画エラーあり。正常な再生・音声を確認してください。" : "ブラウザ内で一時保持中";
-      const row = document.createElement("div");
-      row.className = "row";
-      function button(text, cls, fn) {
-        const b = document.createElement("button");
-        b.className = "btn " + cls;
-        b.textContent = text;
-        b.onclick = fn;
-        row.append(b);
-        return b;
-      }
-      const play = button("再生", "ghost", () => openPlayback(seg));
-      play.disabled = !!rec || recordState === "arming";
-      button("端末に保存", "green", () => {
-        const ext = seg.blob.type.includes("mp4") ? "mp4" : "webm";
-        const name = (alias || "テスト参加者").replace(/[\\/:*?"<>|\r\n]/g,"_");
-        saveFile(seg.blob,"面接実演_" + name + "_" + dateStamp(new Date(seg.startedAt)) + "_" + seg.id + "." + ext);
-        eventLog("端末保存操作を開始：" + seg.id + "（保存完了は未確認）");
-      });
-      button("一時保持分を削除", "red", () => {
-        if (!confirm("ブラウザ内の一時保持分を削除しますか？\n端末に保存したコピーは削除されません。")) return;
-        if ($("playback").src === seg.url) closePlayback();
-        URL.revokeObjectURL(seg.url);
-        segments = segments.filter(item => item !== seg);
-        eventLog("録画の一時保持分を削除：" + seg.id);
-        send({t:"temporary-deleted"});
-        updateControls();
-      });
-      div.append(title,note,row);
-      box.append(div);
-    });
+    lastView=view;
+    if(actor==="guest")moveTo(view);
+    send({t:"view",view,actor});
+    $("sync-label").textContent=actor==="host"?"担当者が案内中：同じ欄を相手にも表示":"応募者が案内中：同じ欄を表示";
   }
-  function openPlayback(seg) {
-    if (rec || recordState === "arming") return;
-    closePlayback();
-    if (active && local) {
-      playbackMute = {
-        tracks:local.getAudioTracks().map(track => ({track,enabled:track.enabled})),
-        muted:$("host-remote").muted
-      };
-      playbackMute.tracks.forEach(({track}) => track.enabled = false);
-      $("host-remote").muted = true;
+  function shareView(view) {
+    if(!validView(view)||ended)return;
+    if(demo){lastView=view;$("sync-label").textContent="デモ：画面位置を共有する処理を模擬";return;}
+    if(!active)return;
+    if(guest)send({t:"view-request",view});
+    else arbitrate(view,"host");
+  }
+  function updatePosition() {
+    const v=currentView(),list=cards(),index=list.findIndex(c=>c.dataset.card===v.id);
+    const card=list[index];
+    $("position-label").textContent=(index+1)+" / "+list.length+"　"+(card?.querySelector("h2")?.textContent||"");
+  }
+  const pane=$("sheet-scroll");
+  ["wheel","touchstart","pointerdown"].forEach(type=>pane.addEventListener(type,()=>{
+    localIntentUntil=Date.now()+2000;
+  },{passive:true}));
+  pane.addEventListener("keydown",e=>{
+    if(["PageDown","PageUp","ArrowDown","ArrowUp","Home","End"," "].includes(e.key)&&!e.target.matches("input,textarea"))
+      localIntentUntil=Date.now()+2000;
+  });
+  pane.addEventListener("scroll",()=>{
+    updatePosition();
+    if(Date.now()<scrollIgnoreUntil||Date.now()>localIntentUntil)return;
+    clearTimeout(scrollTimer);
+    scrollTimer=setTimeout(()=>shareView(currentView()),70);
+  },{passive:true});
+  function navigate(offset) {
+    const list=cards(),v=currentView(),index=list.findIndex(c=>c.dataset.card===v.id);
+    const next=list[Math.max(0,Math.min(list.length-1,index+offset))];
+    const view={id:next.dataset.card,ratio:0};
+    moveTo(view);shareView(view);
+  }
+  $("previous-card").onclick=()=>navigate(-1);
+  $("next-card").onclick=()=>navigate(1);
+
+  // 長押しの点はカードを基準に共有。入力欄は文字選択を優先。
+  function showPoint(point) {
+    const card=cards().find(c=>c.dataset.card===point.id);
+    if(!card||!Number.isFinite(point.x)||!Number.isFinite(point.y))return;
+    document.querySelectorAll(".pointer-dot").forEach(el=>el.remove());
+    const dot=document.createElement("div");dot.className="pointer-dot";
+    dot.style.left=Math.max(0,Math.min(100,point.x*100))+"%";
+    dot.style.top=Math.max(0,Math.min(100,point.y*100))+"%";
+    const label=document.createElement("span");label.textContent="ここです";
+    dot.append(label);card.append(dot);
+    clearTimeout(pointTimer);pointTimer=setTimeout(()=>dot.remove(),4500);
+  }
+  pane.addEventListener("pointerdown",e=>{
+    if(e.target.closest("input,textarea,button,a,label,.photo-frame,summary"))return;
+    const card=e.target.closest(".card");
+    if(!card)return;
+    press={x:e.clientX,y:e.clientY,card,time:Date.now(),fired:false};
+    clearTimeout(pressTimer);
+    pressTimer=setTimeout(()=>{
+      if(!press)return;
+      const rect=card.getBoundingClientRect();
+      const point={id:card.dataset.card,x:(press.x-rect.left)/rect.width,y:(press.y-rect.top)/rect.height};
+      press.fired=true;showPoint(point);
+      if(active||demo)send({t:"point",point});
+      $("sync-label").textContent="指示点を共有：入力欄の見出し・余白で長押し";
+    },650);
+  });
+  pane.addEventListener("pointermove",e=>{
+    if(!press)return;
+    if(Math.hypot(e.clientX-press.x,e.clientY-press.y)>14)clearTimeout(pressTimer);
+  });
+  pane.addEventListener("pointerup",e=>{
+    clearTimeout(pressTimer);
+    if(press&&!press.fired) {
+      const dx=e.clientX-press.x,dy=e.clientY-press.y;
+      if(Math.abs(dx)>70&&Math.abs(dy)<40&&Date.now()-press.time<700)navigate(dx<0?1:-1);
     }
-    $("playback").src = seg.url;
-    $("overlay").hidden = false;
-    $("playback").play().catch(() => toast("再生ボタンを押してください。"));
+    press=null;
+  });
+  pane.addEventListener("pointercancel",()=>{clearTimeout(pressTimer);press=null;});
+  pane.addEventListener("contextmenu",e=>{
+    if(e.target.closest(".card-header"))e.preventDefault();
+  });
+  document.addEventListener("focusin",e=>{
+    if(e.target.matches("input,textarea"))document.body.classList.add("typing");
+  });
+  document.addEventListener("focusout",()=>setTimeout(()=>{
+    if(!document.activeElement.matches("input,textarea"))document.body.classList.remove("typing");
+  },100));
+
+  // 案内メール
+  function invitationText() {
+    return(alias?alias+"さん、\n\n":"")+"テスト面談のご案内です。\n時間になったら下のリンクを通常のブラウザで開き、参加ボタンを押してください。\n\n"+invite+
+      "\n\nカメラとマイクの許可が必要です。担当者が入室を承認すると通話が始まります。\n登録シートを一緒に作る実演です。";
   }
-  function closePlayback() {
-    $("playback").pause();
-    $("playback").removeAttribute("src");
-    $("playback").load();
-    $("overlay").hidden = true;
-    if (playbackMute) {
-      playbackMute.tracks.forEach(({track,enabled}) => {
-        if (track.readyState === "live") track.enabled = enabled;
-      });
-      $("host-remote").muted = playbackMute.muted;
-      playbackMute = null;
-    }
+  function updateMail() {
+    const to=$("mail-to").value.trim(),body=invitationText(),subject="テスト面談のご案内";
+    $("mail-subject").value=subject;$("mail-body").value=body;
+    $("gmail-link").href="https://mail.google.com/mail/?"+new URLSearchParams({view:"cm",fs:"1",to,su:subject,body});
+    $("mail-app-link").href="mailto:"+encodeURIComponent(to)+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
   }
-  $("close-playback").onclick = closePlayback;
-  $("save-memo").onclick = () => {
-    const lines = [
-      "リモート面接 v6・実演メモ",
-      "呼び名：" + (alias || "テスト参加者"),
-      "録画対象：相手の映像＋双方の音声",
-      "説明文：" + POLICY,
-      "注意：了承記録はブラウザ内の実演記録であり、正式な監査ログではありません。",
-      "注意：端末保存操作の記録は、保存完了の証明ではありません。",
-      "",...memoEvents
-    ];
-    saveFile(new Blob(["\uFEFF" + lines.join("\n")],{type:"text/plain;charset=utf-8"}),
-      "面接実演メモ_" + dateStamp() + ".txt");
+  $("mail-open").onclick=()=>{updateMail();$("mail-modal").hidden=false;$("mail-to").focus();};
+  $("mail-to").oninput=updateMail;
+  $("close-mail").onclick=()=>$("mail-modal").hidden=true;
+  $("copy-mail").onclick=()=>copyText(invitationText(),$("mail-body"));
+  $("copy-url").onclick=()=>copyText(invite);
+  $("line-open").onclick=()=>window.open("https://line.me/R/share?text="+encodeURIComponent(invitationText()),"_blank","noopener,noreferrer");
+  $("make-invite").onclick=()=>{
+    try {
+      room=uid(16);token=uid(16);alias=$("invite-name").value.trim();
+      const url=new URL(location.href);url.search="";url.hash=new URLSearchParams({room,token}).toString();
+      invite=url.href;$("invite-url").textContent=invite;
+      $("invite-box").hidden=false;$("host-start-box").hidden=true;
+    } catch(_){setStatus("招待リンクを作れませんでした。通常のブラウザで開いてください。",true);}
   };
 
-  // ---------- 参加者 ----------
-  $("guest-join").onclick = async () => {
-    if (starting || peer) return;
-    if (!/^[a-f0-9]{32}$/.test(room) || !/^[a-f0-9]{32}$/.test(token)) {
-      status("guest-start-status", "招待リンクが不完全です。v6で作ったリンクを担当者に送り直してもらってください。", true);
-      return;
-    }
-    if (!globalThis.Peer) {
-      status("guest-start-status", "接続用プログラムを読み込めませんでした。通信を確認してください。", true);
-      return;
-    }
-    starting = true;
-    ending = false;
-    $("guest-join").disabled = true;
-    status("guest-start-status", "カメラとマイクを準備しています…");
+  function enterWorkspace() {
+    show("workspace");
+    $("role-label").textContent=demo?"デモ・通話なし":guest?"応募者側":"担当者側";
+    $("role-label").classList.toggle("demo-tag",demo);
+    $("host-tools").hidden=guest;
+    $("demo-controls").hidden=!demo;
+    $("tools").open=demo||!guest;
+    renderState();
+  }
+  async function acquireMedia() {
+    if(!navigator.mediaDevices?.getUserMedia)throw new Error("この開き方ではカメラ・マイクを取得できません。HTTPSで開いてください。");
+    return navigator.mediaDevices.getUserMedia({video:true,audio:true});
+  }
+  function clearNetworkingTimers() {
+    clearTimeout(retryTimer);clearTimeout(connectTimer);clearTimeout(peerTimer);
+    clearTimeout(candidateTimer);clearInterval(healthTimer);
+  }
+  async function startSession() {
+    if(starting||peer)return;
+    if(!globalThis.Peer){setStatus("PeerJSを読み込めません。通信を確認してください。",true);return;}
+    starting=true;ended=false;$("host-begin").disabled=true;$("join").disabled=true;
+    setStatus("カメラ・マイクと通信を準備しています…");
     try {
-      local = await getMedia();
-      if (ending) { stopStream(local); return; }
-      peer = new Peer();
-      const thisPeer = peer;
-      const openTimeout = setTimeout(() => {
-        if (peer === thisPeer && !thisPeer.open && !ending)
-          endSession("接続サービスにつながりませんでした。", false);
-      },20000);
-      peer.on("open", () => {
-        clearTimeout(openTimeout);
-        starting = false;
-        attachVideo("guest-self",local);
-        show("guest-call");
-        connectGuest();
+      local=await acquireMedia();
+      if(ended){stopTracks(local);return;}
+      peer=guest?new Peer():new Peer(PREFIX+room);
+      peerTimer=setTimeout(()=>finish("接続サービスに接続できませんでした。"),20000);
+      peer.on("open",()=>{
+        clearTimeout(peerTimer);starting=false;
+        enterWorkspace();attach("self-video",local,true);
+        if(guest){attach("photo-live",local,true);tryGuestConnect();}
+        else {setStatus("相手の参加を待っています。");$("waiting").textContent="相手の参加を待っています";}
       });
-      peer.on("error", err => {
-        if (err.type === "peer-unavailable" && !admitted) {
-          status("guest-status", "担当者の接続を待っています…");
-          scheduleRetry();
-        } else if (!ending) endSession("接続で問題が起きました（" + err.type + "）。", true);
+      peer.on("connection",conn=>{if(!guest)hostConnection(conn);else conn.close();});
+      peer.on("call",incoming=>{
+        if(guest||!admitted||!data?.open||incoming.peer!==data.peer||call||ended){incoming.close();return;}
+        bindCall(incoming);incoming.answer(local);connectionDeadline();
       });
-      peer.on("disconnected", () => {
-        if (!ending) endSession("接続サービスとの通信が切れました。", true);
+      peer.on("error",err=>{
+        if(guest&&!admitted&&err.type==="peer-unavailable"){setStatus("担当者の開始を待っています…");scheduleRetry();return;}
+        finish("接続で問題が起きました（"+err.type+"）。");
       });
-    } catch (err) {
-      stopStream(local);
-      local = null;
-      try { peer?.destroy(); } catch (_) {}
-      peer = null;
-      starting = false;
-      $("guest-join").disabled = false;
-      status("guest-start-status",mediaError(err),true);
+      peer.on("disconnected",()=>{if(!ended)finish("接続サービスとの通信が切れました。");});
+    } catch(err) {
+      stopTracks(local);local=null;starting=false;
+      $("host-begin").disabled=false;$("join").disabled=false;
+      setStatus(err.message==="この開き方ではカメラ・マイクを取得できません。HTTPSで開いてください。"?
+        err.message:"カメラ・マイクを使えませんでした。ブラウザの許可や他のアプリを確認してください。",true);
     }
+  }
+  $("host-begin").onclick=startSession;
+  $("join").onclick=()=>{
+    room=hash.get("room")||"";token=hash.get("token")||"";
+    if(!/^[a-f0-9]{32}$/.test(room)||!/^[a-f0-9]{32}$/.test(token)){setStatus("v7の有効な招待リンクではありません。新しいリンクを依頼してください。",true);return;}
+    startSession();
+  };
+  function hostConnection(conn) {
+    if(candidate||admitted||ended) {
+      conn.on("open",()=>{send({t:"denied"},conn);setTimeout(()=>conn.close(),250);});
+      return;
+    }
+    candidate=conn;candidateValid=false;
+    candidateTimer=setTimeout(()=>{
+      if(candidate===conn){send({t:"denied"},conn);conn.close();candidate=null;$("admission-panel").hidden=true;}
+    },120000);
+    conn.on("data",msg=>{
+      if(!msg||typeof msg.t!=="string")return;
+      if(!candidateValid) {
+        if(msg.t!=="hello"||msg.token!==token){conn.close();return;}
+        candidateValid=true;$("admission-panel").hidden=false;
+        setStatus("予定した相手か確認し、入室を承認してください。");return;
+      }
+      if(conn===data)receive(msg);
+    });
+    conn.on("close",()=>{
+      if(candidate===conn){candidate=null;candidateValid=false;clearTimeout(candidateTimer);$("admission-panel").hidden=true;}
+      if(data===conn&&!ended)finish("入力・録画状態を共有する通信が切れました。",false);
+    });
+    conn.on("error",()=>{
+      if(data===conn&&!ended)finish("相手との通信で問題が起きました。");
+      else conn.close();
+    });
+  }
+  $("admit").onclick=()=>{
+    if(!candidateValid||!candidate?.open||admitted)return;
+    data=candidate;candidate=null;admitted=true;clearTimeout(candidateTimer);
+    $("admission-panel").hidden=true;send({t:"admitted",state});startHealth();connectionDeadline();
+    note("入室承認");
+  };
+  $("reject").onclick=()=>{
+    const conn=candidate;if(!conn)return;
+    send({t:"denied"},conn);candidate=null;candidateValid=false;clearTimeout(candidateTimer);
+    $("admission-panel").hidden=true;setTimeout(()=>conn.close(),250);
   };
   function scheduleRetry() {
-    if (retryTimer || ending || admitted) return;
-    retryTimer = setTimeout(() => {
-      retryTimer = null;
-      if (attempts >= 15) {
-        endSession("担当者につながりませんでした。担当者に開始状況を確認してください。",false);
-        return;
-      }
-      connectGuest();
+    if(retryTimer||admitted||ended)return;
+    retryTimer=setTimeout(()=>{
+      retryTimer=null;
+      if(retries>=15){finish("担当者につながりませんでした。開始状況を確認してください。",false);return;}
+      tryGuestConnect();
     },4000);
   }
-  function connectGuest() {
-    if (ending || admitted || !peer?.open) return;
-    attempts++;
-    const current = ++generation;
-    const old = data;
-    data = null;
-    try { old?.close(); } catch (_) {}
-    const conn = peer.connect(PREFIX+room,{reliable:true});
-    data = conn;
-    conn.on("open", () => {
-      if (current !== generation || ending) { conn.close(); return; }
-      clearTimeout(retryTimer);
-      retryTimer = null;
-      send({t:"hello",token});
-      status("guest-status","担当者の入室承認を待っています。録画はしていません。");
-      clearTimeout(connectionTimer);
-      connectionTimer = setTimeout(() => {
-        if (!admitted && !ending) endSession("入室承認待ちが時間切れになりました。",false);
-      },125000);
+  function tryGuestConnect() {
+    if(ended||admitted||!peer?.open)return;
+    const current=++gen;retries++;
+    const old=data;data=null;try{old?.close();}catch(_){}
+    const conn=peer.connect(PREFIX+room,{reliable:true});data=conn;
+    conn.on("open",()=>{
+      if(current!==gen||ended){conn.close();return;}
+      clearTimeout(retryTimer);retryTimer=null;
+      send({t:"hello",token});setStatus("担当者の入室承認を待っています。");
+      connectTimer=setTimeout(()=>{if(!admitted&&!ended)finish("承認待ちが時間切れになりました。",false);},125000);
     });
-    conn.on("data",msg => {
-      if (current === generation && !ending) handleData(msg);
+    conn.on("data",msg=>{if(current===gen&&!ended)receive(msg);});
+    conn.on("close",()=>{
+      if(current!==gen||ended)return;
+      if(admitted)finish("共有の通信が切れたため退出しました。",false);
+      else {clearTimeout(connectTimer);scheduleRetry();}
     });
-    conn.on("close", () => {
-      if (current !== generation || ending) return;
-      if (admitted) endSession("録画状態を確認する通信が切れたため退出しました。",false);
-      else {
-        clearTimeout(connectionTimer);
-        scheduleRetry();
-      }
-    });
-    conn.on("error", () => {
-      if (current !== generation || ending) return;
-      if (admitted) endSession("担当者との通信で問題が起きました。",false);
-      else scheduleRetry();
+    conn.on("error",()=>{
+      if(current!==gen||ended)return;
+      if(admitted)finish("共有の通信で問題が起きました。",false);else scheduleRetry();
     });
     scheduleRetry();
   }
-  $("guest-end").onclick = () => {
-    if (confirm("退出して、カメラとマイクを停止しますか？"))
-      endSession("参加者が退出しました。");
-  };
-  $("guest-retry").onclick = () => location.reload();
-  $("consent-yes").onclick = () => {
-    if (!guestConsentId || !active || !data?.open) return;
-    $("consent-panel").hidden = true;
-    send({t:"consent-answer",id:guestConsentId,accepted:true});
-    setGuestRecord("了承しました。録画はまだ始まっていません。");
-    $("guest-stop-record").hidden = false;
-    $("guest-stop-record").textContent = "了承を取り消す・録画停止を求める";
-  };
-  $("consent-no").onclick = () => {
-    send({t:"consent-answer",id:guestConsentId,accepted:false});
-    guestConsentId = "";
-    $("consent-panel").hidden = true;
-    setGuestRecord("了承しませんでした。録画していません。");
-  };
-  $("guest-stop-record").onclick = () => {
-    guestConsentId = "";
-    $("guest-stop-record").disabled = true;
-    $("guest-stop-record").textContent = "停止確認を待っています…";
-    if (!send({t:"stop-request"})) {
-      endSession("停止要求を送れなかったため、安全のため退出しました。",false);
-      return;
-    }
-    clearTimeout(consentTimer);
-    consentTimer = setTimeout(() => {
-      if (!$("guest-stop-record").hidden)
-        endSession("録画停止を確認できなかったため、安全のため退出しました。",true);
-    },8000);
-  };
+  function bindCall(incoming) {
+    if(!incoming){finish("通話を開始できませんでした。");return;}
+    call=incoming;
+    incoming.on("stream",stream=>{
+      if(ended||call!==incoming)return;
+      remote=stream;active=true;clearTimeout(connectTimer);
+      attach("remote-video",remote);$("waiting").hidden=true;
+      attach("photo-live",guest?local:remote,true);
+      setStatus("接続しました。登録シートを一緒に作れます。");note("通話接続");
+      $("sync-label").textContent="双方向連動：見出し・余白の長押しで「ここ」を共有";
+      renderState();
+      stream.getTracks().forEach(track=>track.addEventListener("ended",()=>{
+        if(!ended)finish("相手の映像・音声が終了しました。");
+      },{once:true}));
+    });
+    incoming.on("close",()=>{if(!ended&&call===incoming)finish("通話が終了しました。");});
+    incoming.on("error",()=>{if(!ended&&call===incoming)finish("通話で問題が起きました。");});
+  }
+  function connectionDeadline() {
+    clearTimeout(connectTimer);
+    connectTimer=setTimeout(()=>{if(!active&&!ended)finish("映像・音声がつながりません。別の回線・ブラウザか代替の通話手段を使ってください。");},30000);
+  }
+  function startHealth() {
+    lastSeen=Date.now();clearInterval(healthTimer);
+    healthTimer=setInterval(()=>{
+      if(ended||!admitted)return;
+      send({t:"ping"});
+      if(!guest)sendRecordState();
+      if(Date.now()-lastSeen>15000)finish("共有通信の応答が途切れたため終了しました。");
+    },2000);
+  }
+  $("play-remote").onclick=()=>$("remote-video").play().then(()=>$("play-remote").hidden=true).catch(()=>toast("音量とブラウザを確認してください。"));
 
-  // ---------- データ通信 ----------
-  function handleData(msg) {
-    if (!msg || typeof msg.t !== "string" || ending) return;
-    lastSeen = Date.now();
-    if (msg.t === "ping") { send({t:"pong"}); return; }
-    if (msg.t === "pong") return;
-    if (msg.t === "end") { endSession("相手が面談を終了しました。",false); return; }
-    if (guestMode) {
-      switch (msg.t) {
-        case "denied":
-          endSession(typeof msg.message === "string" ? msg.message : "入室できませんでした。",false);
-          break;
+  // 撮影・録画の了承は別々。どちらも一度ごとに確認。
+  function clearAction() {
+    clearTimeout(actionTimer);actionTimer=null;action=null;
+  }
+  function ask(kind) {
+    if(guest||ended||(!active&&!demo)||action)return;
+    if(kind==="record"&&(demo||recorderSession||preparingRecord))return;
+    action={kind,id:uid()};
+    send({t:"consent-request",kind,id:action.id});
+    setStatus(kind==="photo"?"写真撮影の了承を待っています。":"動画録画の了承を待っています。");
+    actionTimer=setTimeout(()=>{
+      if(!action)return;
+      send({t:"consent-cancel",id:action.id});clearAction();renderState();setStatus("了承確認が時間切れになりました。");
+    },90000);
+    renderState();
+  }
+  $("request-photo").onclick=()=>ask("photo");
+  $("retake-photo").onclick=()=>ask("photo");
+  $("request-record").onclick=()=>ask("record");
+  function handleConsentAnswer(msg) {
+    if(!action||msg.id!==action.id||msg.kind!==action.kind)return;
+    const accepted=msg.accepted===true,id=action.id,kind=action.kind;
+    clearAction();
+    if(accepted) {
+      note((kind==="photo"?"写真撮影":"動画録画")+"の了承を受信");
+      if(kind==="photo") {
+        photoPermit=id;clearTimeout(photoPermitTimer);
+        photoPermitTimer=setTimeout(()=>{photoPermit="";send({t:"permit-expired",kind:"photo",id});renderState();},90000);
+        setStatus("写真撮影の了承を得ました。姿勢を整えてから撮影してください。");
+      } else {
+        recordPermit=id;clearTimeout(recordPermitTimer);
+        recordPermitTimer=setTimeout(()=>{recordPermit="";send({t:"permit-expired",kind:"record",id});renderState();},90000);
+        setStatus("動画録画の了承を得ました。録画開始を押してください。");
+      }
+    } else setStatus("了承されませんでした。通話・入力は続けられます。");
+    renderState();
+  }
+  function answerAction(accepted) {
+    if(!action)return;
+    const current=action;
+    if(current.kind==="record"&&accepted)guestRecPermit=current.id;
+    send({t:"consent-answer",kind:current.kind,id:current.id,accepted});
+    $("action-panel").hidden=true;action=null;
+    if(current.kind==="record"&&accepted) {
+      $("guest-stop-rec").hidden=false;
+      $("guest-stop-rec").textContent="録画の了承取消・停止を求める";
+    }
+    setStatus(accepted?"了承しました。まだ撮影・録画は始まっていません。":"了承しませんでした。");
+  }
+  $("action-yes").onclick=()=>answerAction(true);
+  $("action-no").onclick=()=>answerAction(false);
+
+  function capturePhoto() {
+    if(!photoPermit||ended||(!active&&!demo))return;
+    const video=$("photo-live");
+    if(!demo&&(!video.videoWidth||!video.videoHeight)){toast("相手の映像がまだ取得できません。");return;}
+    const canvas=document.createElement("canvas");canvas.width=480;canvas.height=640;
+    const ctx=canvas.getContext("2d");
+    if(demo) {
+      ctx.fillStyle="#dae8df";ctx.fillRect(0,0,480,640);
+      ctx.fillStyle="#738f80";ctx.beginPath();ctx.arc(240,210,85,0,Math.PI*2);ctx.fill();
+      ctx.beginPath();ctx.ellipse(240,480,150,150,0,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle="#fff";ctx.font="22px sans-serif";ctx.textAlign="center";ctx.fillText("架空の写真・デモ",240,600);
+    } else {
+      const scale=Math.max(480/video.videoWidth,640/video.videoHeight);
+      const w=video.videoWidth*scale,h=video.videoHeight*scale;
+      ctx.drawImage(video,(480-w)/2,(640-h)/2,w,h);
+    }
+    let image=canvas.toDataURL("image/jpeg",.75);
+    if(image.length>180000)image=canvas.toDataURL("image/jpeg",.5);
+    if(image.length>240000){toast("写真の容量が大きいため撮影できませんでした。");return;}
+    clearTimeout(photoPermitTimer);photoPermit="";
+    state.photo={data:image,status:"pending",id:uid()};
+    state.confirmed=false;state.revision++;
+    renderState();send({t:"sheet-state",state});note("写真候補を撮影・応募者の確認待ち");
+    setStatus("写真候補を相手にも表示しました。本人の確認を待っています。");
+  }
+  $("take-photo").onclick=capturePhoto;
+  function photoAnswer(accepted) {
+    send({t:"photo-answer",id:state.photo.id,accepted});
+    $("photo-guest-controls").hidden=true;
+  }
+  $("accept-photo").onclick=()=>photoAnswer(true);
+  $("reject-photo").onclick=()=>photoAnswer(false);
+  function adoptPhoto(msg) {
+    if(state.photo.status!=="pending"||msg.id!==state.photo.id)return;
+    if(msg.accepted===true)state.photo.status="accepted";
+    else state.photo={data:"",status:"rejected",id:""};
+    state.confirmed=false;state.revision++;
+    note(msg.accepted===true?"写真を応募者が確認・採用":"応募者が写真の撮り直しを希望・候補を破棄");
+    renderState();send({t:"sheet-state",state});
+  }
+
+  // 動画録画：応募者の映像と双方の音声。端末の一時メモリのみ。
+  function sendRecordState() {
+    send({t:"record-state",phase:recorderSession?.recorder.state==="recording"?"recording":preparingRecord?"arming":"idle",
+      elapsed:recorderSession?Date.now()-recorderSession.started:0});
+  }
+  function resolveArm(value) {
+    clearTimeout(armTimer);
+    if(armAck){const resolve=armAck;armAck=null;resolve(value);}
+  }
+  async function beginRecording() {
+    if(!recordPermit||!active||demo||ended||preparingRecord||recorderSession)return;
+    const permit=recordPermit,epoch=++recordEpoch;
+    clearTimeout(recordPermitTimer);
+    preparingRecord=true;renderState();
+    let session=null;
+    try {
+      if(!window.MediaRecorder)throw new Error("unsupported");
+      const AudioCtx=window.AudioContext||window.webkitAudioContext;
+      if(!AudioCtx)throw new Error("audio");
+      const videoTrack=remote?.getVideoTracks().find(t=>t.readyState==="live");
+      if(!videoTrack||!local?.getAudioTracks().length||!remote?.getAudioTracks().length)throw new Error("tracks");
+      const context=new AudioCtx();
+      session={context,nodes:[],destination:null};
+      await context.resume();
+      if(context.state!=="running"||ended||epoch!==recordEpoch)throw new Error("cancel");
+      session.destination=context.createMediaStreamDestination();
+      for(const stream of [local,remote]) {
+        const node=context.createMediaStreamSource(new MediaStream(stream.getAudioTracks()));
+        node.connect(session.destination);session.nodes.push(node);
+      }
+      const mixed=new MediaStream([videoTrack,...session.destination.stream.getAudioTracks()]);
+      const mime=["video/webm;codecs=vp8,opus","video/webm","video/mp4"].find(t=>MediaRecorder.isTypeSupported(t));
+      session.recorder=mime?new MediaRecorder(mixed,{mimeType:mime}):new MediaRecorder(mixed);
+      const ack=await new Promise(resolve=>{
+        armAck=resolve;
+        if(!send({t:"record-arm",id:permit})){resolveArm(false);return;}
+        armTimer=setTimeout(()=>resolveArm(false),8000);
+      });
+      if(!ack||ended||epoch!==recordEpoch||!active||recordPermit!==permit)throw new Error("cancel");
+      session.chunks=[];session.bytes=0;session.discard=false;session.failed=false;session.started=Date.now();session.final=false;
+      session.done=new Promise(resolve=>session.resolve=resolve);
+      session.recorder.ondataavailable=e=>{
+        if(e.data?.size){session.chunks.push(e.data);session.bytes+=e.data.size;}
+        if(session.bytes>100*1024*1024&&session.recorder.state==="recording")stopRecording(false);
+      };
+      session.recorder.onerror=()=>{session.failed=true;stopRecording(false);};
+      session.recorder.onstop=()=>finalizeRecording(session);
+      recorderSession=session;session.recorder.start(1000);
+      preparingRecord=false;recordPermit="";
+      $("record-banner").hidden=false;$("record-banner").textContent="● 録画中 0:00";
+      $("stop-record").hidden=false;$("discard-record").hidden=false;
+      note("動画録画開始");sendRecordState();
+      recordTimer=setInterval(()=>{
+        if(recorderSession!==session)return;
+        const elapsed=Date.now()-session.started;
+        $("record-banner").textContent="● 録画中 "+fmt(elapsed);
+        if(elapsed>=600000)stopRecording(false);
+      },500);
+      renderState();
+    } catch(_) {
+      resolveArm(false);
+      if(session&&recorderSession===session&&session.recorder?.state==="recording") {
+        session.failed=true;stopRecording(false);
+      } else {
+        if(recorderSession===session)recorderSession=null;
+        await releaseAudio(session);
+        preparingRecord=false;recordPermit="";
+        send({t:"record-result",result:"empty"});sendRecordState();
+        if(!ended)setStatus("録画準備または相手側の開始表示確認に失敗しました。通話のみで続けてください。",true);
+        renderState();
+      }
+    }
+  }
+  async function releaseAudio(session) {
+    if(!session)return;
+    session.nodes?.forEach(n=>{try{n.disconnect();}catch(_){}});
+    stopTracks(session.destination?.stream);
+    try{await session.context?.close();}catch(_){}
+  }
+  function stopRecording(discard=false) {
+    if(!recorderSession)return Promise.resolve();
+    const session=recorderSession;
+    if(discard)session.discard=true;
+    $("stop-record").hidden=true;$("discard-record").hidden=true;
+    if(session.recorder.state!=="inactive") {
+      try{session.recorder.stop();}catch(_){session.failed=true;finalizeRecording(session);}
+    }
+    return session.done;
+  }
+  async function finalizeRecording(session) {
+    if(session.final)return;
+    session.final=true;clearInterval(recordTimer);
+    $("record-banner").hidden=true;
+    const blob=new Blob(session.chunks,{type:session.recorder.mimeType||"video/webm"});
+    session.chunks=[];
+    try {
+      await releaseAudio(session);
+      if(!session.discard&&blob.size)recordings.push({blob,url:URL.createObjectURL(blob),failed:session.failed,time:session.started,duration:Date.now()-session.started});
+      note(session.discard?"動画録画を破棄":"動画録画を一時保持");
+      send({t:"record-result",result:session.discard?"discarded":blob.size?"temporary":"empty",failed:session.failed});
+    } finally {
+      if(recorderSession===session)recorderSession=null;
+      renderRecordings();renderState();sendRecordState();
+      session.resolve();
+    }
+  }
+  function renderRecordings() {
+    const box=$("recordings");box.replaceChildren();
+    recordings.forEach((item,index)=>{
+      const div=document.createElement("div");div.className="segment";
+      const text=document.createElement("p");text.textContent=(index+1)+"件目 "+fmt(item.duration)+(item.failed?"・録画エラーあり":"・一時保持");
+      const row=document.createElement("div");row.className="row";
+      function b(label,fn) {
+        const el=document.createElement("button");el.className="button secondary";el.textContent=label;el.onclick=fn;row.append(el);return el;
+      }
+      b("再生",()=>{
+        if(recorderSession||preparingRecord){toast("録画停止後に再生してください。");return;}
+        openPlayback(item);
+      });
+      b("保存",()=>saveBlob(item.blob,"面接実演_"+stamp()+"_"+(index+1)+(item.blob.type.includes("mp4")?".mp4":".webm")));
+      b("削除",()=>{
+        if(!confirm("ブラウザ内の一時保持分を削除します。保存済みコピーは消えません。よいですか？"))return;
+        closePlayback();URL.revokeObjectURL(item.url);recordings=recordings.filter(r=>r!==item);
+        renderRecordings();send({t:"temporary-deleted"});
+      });
+      div.append(text,row);box.append(div);
+    });
+  }
+  $("begin-record").onclick=beginRecording;
+  $("stop-record").onclick=()=>stopRecording(false);
+  $("discard-record").onclick=()=>{if(confirm("今回の録画を破棄して停止しますか？"))stopRecording(true);};
+  $("guest-stop-rec").onclick=()=>{
+    guestRecPermit="";$("guest-stop-rec").disabled=true;
+    if(!send({t:"stop-record-request"})){finish("録画停止要求を送れないため退出しました。",false);return;}
+    clearTimeout(guestStopTimer);
+    guestStopTimer=setTimeout(()=>{if($("guest-stop-rec").disabled)finish("録画停止確認が届かなかったため退出しました。");},8000);
+  };
+  function openPlayback(item) {
+    closePlayback();
+    if(active&&local) {
+      muteRestore={tracks:local.getAudioTracks().map(t=>({t,enabled:t.enabled})),muted:$("remote-video").muted};
+      muteRestore.tracks.forEach(({t})=>t.enabled=false);$("remote-video").muted=true;
+    }
+    $("playback").src=item.url;$("play-modal").hidden=false;
+    $("playback").play().catch(()=>{});
+  }
+  function closePlayback() {
+    $("playback").pause();$("playback").removeAttribute("src");$("playback").load();$("play-modal").hidden=true;
+    if(muteRestore) {
+      muteRestore.tracks.forEach(({t,enabled})=>{if(t.readyState==="live")t.enabled=enabled;});
+      $("remote-video").muted=muteRestore.muted;muteRestore=null;
+    }
+  }
+  $("close-play").onclick=closePlayback;
+
+  function safeIncomingState(value) {
+    if(!value||!Number.isInteger(value.revision)||!value.basic||!Array.isArray(value.rows)||value.rows.length>12)return false;
+    if(!BASIC.every(k=>typeof value.basic[k]==="string"&&value.basic[k].length<=300))return false;
+    if(!value.rows.every(r=>r&&typeof r.id==="string"&&/^free-[a-z0-9-]+$/.test(r.id)&&
+        typeof r.label==="string"&&r.label.length<=100&&typeof r.value==="string"&&r.value.length<=1500))return false;
+    if(new Set(value.rows.map(r=>r.id)).size!==value.rows.length)return false;
+    const p=value.photo;
+    return p&&typeof p.data==="string"&&p.data.length<=240000&&
+      (p.data===""||/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.data))&&
+      ["empty","pending","accepted","rejected"].includes(p.status)&&typeof p.id==="string"&&typeof value.confirmed==="boolean";
+  }
+  function receive(msg) {
+    if(!msg||typeof msg.t!=="string"||ended)return;
+    lastSeen=Date.now();
+    if(msg.t==="ping"){send({t:"pong"});return;}
+    if(msg.t==="pong")return;
+    if(msg.t==="end"){finish("相手が面談を終了しました。",false);return;}
+    if(guest) {
+      switch(msg.t) {
+        case "denied":finish("担当者が入室を承認しませんでした。",false);break;
         case "admitted":
-          if (admitted) return;
-          admitted = true;
-          clearTimeout(retryTimer);
-          retryTimer = null;
-          clearTimeout(connectionTimer);
-          startHealth();
-          status("guest-status","入室が承認されました。通話を接続しています…");
-          bindMedia(peer.call(PREFIX+room,local));
-          connectionDeadline();
+          if(admitted)return;
+          if(!safeIncomingState(msg.state)){finish("登録シートのデータを確認できません。",false);return;}
+          state=clone(msg.state);admitted=true;clearTimeout(retryTimer);retryTimer=null;clearTimeout(connectTimer);
+          renderState();startHealth();bindCall(peer.call(PREFIX+room,local));connectionDeadline();break;
+        case "sheet-state":
+          if(safeIncomingState(msg.state)){state=clone(msg.state);renderState();}
           break;
+        case "view":
+          if(validView(msg.view)){moveTo(msg.view);$("sync-label").textContent=msg.actor==="host"?"担当者の案内に合わせています":"応募者の操作を共有しています";}
+          break;
+        case "point":showPoint(msg.point||{});break;
         case "consent-request":
-          if (!active || typeof msg.id !== "string") return;
-          guestConsentId = msg.id;
-          $("consent-description").textContent = POLICY;
-          $("consent-panel").hidden = false;
-          setGuestRecord("録画の了承確認が届きました。まだ録画していません。");
-          break;
+          if(!["photo","record"].includes(msg.kind)||typeof msg.id!=="string")return;
+          action={kind:msg.kind,id:msg.id};
+          $("action-title").textContent=msg.kind==="photo"?"登録用写真を撮ってよいですか？":"動画録画してよいですか？";
+          $("action-text").textContent=msg.kind==="photo"?PHOTO_POLICY:REC_POLICY;
+          $("action-panel").hidden=false;break;
         case "consent-cancel":
-          if (msg.id !== guestConsentId) return;
-          guestConsentId = "";
-          $("consent-panel").hidden = true;
-          $("guest-stop-record").hidden = true;
-          setGuestRecord("了承確認は取り消されました。録画していません。");
+          if(action?.id===msg.id){action=null;$("action-panel").hidden=true;}
           break;
+        case "permit-expired":
+          if(msg.kind==="record"&&msg.id===guestRecPermit){guestRecPermit="";$("guest-stop-rec").hidden=true;}
+          setStatus("了承から時間が経過しました。必要なら再度確認します。");break;
         case "record-arm":
-          if (!active || !guestConsentId || msg.id !== guestConsentId || !$("consent-panel").hidden) return;
-          setGuestRecord("● 了承した録画を開始準備中",true);
-          $("guest-stop-record").hidden = false;
-          $("guest-stop-record").disabled = false;
-          $("guest-stop-record").textContent = "録画の停止を求める";
-          send({t:"record-arm-ack",id:guestConsentId});
-          break;
+          if(!guestRecPermit||msg.id!==guestRecPermit)return;
+          guestRecPhase="arming";$("record-banner").hidden=false;
+          $("record-banner").textContent="● 了承した録画を開始準備中";
+          $("guest-stop-rec").hidden=false;send({t:"record-arm-ack",id:msg.id});break;
         case "record-state":
-          if (msg.state === "recording") {
-            setGuestRecord("● 録画中 " + duration(Number(msg.elapsed)||0),true);
-            $("guest-stop-record").hidden = false;
-          } else if (msg.state === "arming") {
-            if (guestConsentId) setGuestRecord("● 録画開始を準備中",true);
-          } else {
-            clearTimeout(consentTimer);
-            $("guest-mark").hidden = true;
-            if ($("consent-panel").hidden && !$("guest-stop-record").disabled && guestConsentId)
-              setGuestRecord("了承済み・録画はまだ始まっていません");
-            else {
-              setGuestRecord("録画していません");
-              $("guest-stop-record").hidden = true;
-              $("guest-stop-record").disabled = false;
-            }
+          if(msg.phase==="recording"){
+            guestRecPhase="recording";$("record-banner").hidden=false;
+            $("record-banner").textContent="● 録画中 "+fmt(Number(msg.elapsed)||0);
+            $("guest-stop-rec").hidden=false;
+          } else if(msg.phase==="idle"&&guestRecPhase!=="idle") {
+            guestRecPhase="idle";guestRecPermit="";$("record-banner").hidden=true;
+            $("guest-stop-rec").hidden=true;$("guest-stop-rec").disabled=false;clearTimeout(guestStopTimer);
           }
           break;
         case "record-result":
-          guestConsentId = "";
-          $("guest-stop-record").hidden = true;
-          $("guest-stop-record").disabled = false;
-          clearTimeout(consentTimer);
-          setGuestRecord("録画していません");
-          if (msg.result === "temporary")
-            status("guest-status","録画は担当者のブラウザ内で一時保持されています。端末への保存完了は、この表示では確認できません。" + (msg.failed ? " 録画エラーが報告されています。" : ""));
-          else if (msg.result === "discarded")
-            status("guest-status","今回の録画のブラウザ内一時保持分は破棄されました。");
-          else status("guest-status","録画データは作成されませんでした。");
-          break;
-        case "temporary-deleted":
-          status("guest-status","担当者が録画のブラウザ内一時保持分を削除しました。端末に保存済みのコピーは対象外です。");
-          break;
+          guestRecPhase="idle";guestRecPermit="";
+          $("record-banner").hidden=true;$("guest-stop-rec").hidden=true;$("guest-stop-rec").disabled=false;clearTimeout(guestStopTimer);
+          setStatus(msg.result==="temporary"?"録画は担当者のブラウザ内で一時保持されました。端末保存はまだ確認されていません。":
+            msg.result==="discarded"?"今回の録画の一時保持分は破棄されました。":"録画は作成されませんでした。");break;
+        case "temporary-deleted":setStatus("担当者が録画の一時保持分を削除しました。保存済みコピーは対象外です。");break;
       }
     } else {
-      switch (msg.t) {
-        case "consent-answer":
-          if (recordState !== "waiting-consent" || msg.id !== consentId) return;
-          clearTimeout(consentTimer);
-          if (msg.accepted === true) {
-            consentAt = Date.now();
-            recordState = "approved";
-            eventLog("今回の録画への了承を受信");
-            setHostRecord("相手が了承しました。録画開始ボタンを押してください。");
-            consentTimer = setTimeout(() => {
-              if (recordState !== "approved") return;
-              send({t:"consent-cancel",id:consentId});
-              clearConsent();
-              recordState = "idle";
-              setHostRecord("了承から時間が経過しました。再確認してください。");
-              updateControls();
-            },90000);
-          } else {
-            eventLog("録画への了承なし");
-            clearConsent();
-            recordState = "idle";
-            setHostRecord("相手は了承しませんでした。通話のみ続けられます。");
-          }
-          updateControls();
-          break;
-        case "record-arm-ack":
-          if (armResolve && msg.id === armId) {
-            const resolve = armResolve;
-            armResolve = null;
-            clearTimeout(armTimer);
-            armId = "";
-            resolve(true);
-          }
-          break;
-        case "stop-request":
-          eventLog("参加者から録画停止・了承取消の要求");
-          cancelArm();
-          if (rec) stopRecording(false);
-          else {
-            clearConsent();
-            recordState = "idle";
-            send({t:"record-result",result:"empty"});
-            sendRecordState();
-            setHostRecord("参加者が了承を取り消しました。録画していません。");
-            updateControls();
-          }
+      switch(msg.t) {
+        case "sheet-op":commit(msg.op,"guest");break;
+        case "view-request":arbitrate(msg.view,"guest");break;
+        case "point":showPoint(msg.point||{});break;
+        case "consent-answer":handleConsentAnswer(msg);break;
+        case "photo-answer":adoptPhoto(msg);break;
+        case "record-arm-ack":if(msg.id===recordPermit)resolveArm(true);break;
+        case "stop-record-request":
+          recordEpoch++;recordPermit="";resolveArm(false);clearTimeout(recordPermitTimer);
+          note("応募者から録画停止要求");
+          if(recorderSession)stopRecording(false);
+          else {send({t:"record-result",result:"empty"});renderState();}
           break;
       }
     }
   }
 
-  // ページ離脱時は保存を約束せず、機器停止を優先する。
-  window.addEventListener("beforeunload",event => {
-    if (active || rec || (!guestMode && segments.length)) {
-      event.preventDefault();
-      event.returnValue = "";
-    }
-  });
-  window.addEventListener("pagehide",() => {
-    send({t:"end"});
-    if (rec?.recorder.state === "recording") {
-      try { rec.recorder.stop(); } catch (_) {}
-    }
-    stopStream(local);
-    stopStream(remote);
-    try { peer?.destroy(); } catch (_) {}
-    segments.forEach(seg => URL.revokeObjectURL(seg.url));
-  });
-  document.addEventListener("keydown",event => {
-    if (event.key === "Escape") closePlayback();
-  });
+  // 保存は手動。未採用の写真は登録シートの保存対象に含めない。
+  function exportState() {
+    const result=clone(state);
+    if(result.photo.status!=="accepted")result.photo={data:"",status:"empty",id:""};
+    return {format:"aoyama-registration-demo-v7",savedAt:new Date().toISOString(),demo,
+      warning:"実演用。正式な入会承認・本人確認ではありません。",sheet:result};
+  }
+  $("save-sheet").onclick=()=>{
+    if(guest)return;
+    if(!state.confirmed&&!confirm("応募者の最終確認がまだです。下書きとして保存しますか？"))return;
+    saveBlob(new Blob([JSON.stringify(exportState(),null,2)],{type:"application/json"}),
+      "会員登録シート_"+(demo?"架空デモ_":"下書き_")+stamp()+".json");
+    note("登録シートの保存操作開始・保存完了は未確認");
+  };
+  $("print-sheet").onclick=()=>{
+    if(guest)return;
+    const img=$("photo-image"),had=img.hidden;
+    if(state.photo.status!=="accepted")img.hidden=true;
+    document.querySelectorAll("textarea").forEach(el=>{
+      el.dataset.previousHeight=el.style.height;el.style.height=Math.max(60,el.scrollHeight)+"px";
+    });
+    window.print();
+    img.hidden=had;
+    document.querySelectorAll("textarea").forEach(el=>el.style.height=el.dataset.previousHeight||"");
+  };
+  $("save-log").onclick=()=>saveBlob(new Blob(["\uFEFF共同登録シート v7・実演メモ\n\n写真説明："+PHOTO_POLICY+
+    "\n\n録画説明："+REC_POLICY+"\n\n"+log.join("\n")],{type:"text/plain;charset=utf-8"}),"実演メモ_"+stamp()+".txt");
 
-  if (guestMode) {
-    show("guest-start");
-    if (!/^[a-f0-9]{32}$/.test(room) || !/^[a-f0-9]{32}$/.test(token)) {
-      $("guest-join").disabled = true;
-      status("guest-start-status","これはv6用の有効な招待リンクではありません。担当者に新しいリンクを依頼してください。",true);
+  async function finish(message,notify=true) {
+    if(ended)return;
+    if(notify)send({t:"end"});
+    ended=true;active=false;admitted=false;gen++;recordEpoch++;
+    clearNetworkingTimers();clearAction();clearTimeout(photoPermitTimer);clearTimeout(recordPermitTimer);clearTimeout(guestStopTimer);
+    resolveArm(false);photoPermit="";recordPermit="";closePlayback();
+    const saving=stopRecording(false);
+    stopTracks(local);stopTracks(remote);local=null;remote=null;
+    ["remote-video","self-video","photo-live"].forEach(id=>{$(id).pause();$(id).srcObject=null;});
+    try{candidate?.close();}catch(_){}try{call?.close();}catch(_){}try{data?.close();}catch(_){}try{peer?.destroy();}catch(_){}
+    candidate=null;call=null;data=null;peer=null;
+    $("admission-panel").hidden=true;$("action-panel").hidden=true;$("guest-stop-rec").hidden=true;
+    note("面談終了："+message);
+    if(guest) {
+      $("ended-message").textContent=message;show("ended-screen");
+    } else {
+      enterWorkspace();$("waiting").hidden=false;$("waiting").textContent=demo?"デモ終了":"面談終了";
+      $("end-session").disabled=true;$("tools").open=true;setStatus(message+" カメラ・マイクの停止処理を行いました。必要なデータを手動保存してください。");
     }
-  } else show("host-start");
+    await saving;renderState();
+  }
+  $("end-session").onclick=()=>{if(confirm("終了してカメラ・マイクを停止しますか？録画中なら停止して一時保持します。"))finish("担当者または応募者が終了しました。");};
+  $("reload").onclick=()=>location.reload();
+
+  // 架空情報のデモ。実通信と混同しないよう明記。
+  function demoReceive(msg) {
+    if(msg.t==="consent-request"&&msg.kind==="photo") {
+      setTimeout(()=>{
+        if(!demo||ended)return;
+        handleConsentAnswer({t:"consent-answer",kind:"photo",id:msg.id,accepted:true});
+        toast("デモ：架空の応募者が撮影を了承しました");
+      },400);
+    }
+    if(msg.t==="sheet-state"&&state.photo.status==="pending") {
+      const id=state.photo.id;
+      setTimeout(()=>{
+        if(!demo||ended||state.photo.id!==id)return;
+        adoptPhoto({id,accepted:true});toast("デモ：架空の応募者が写真を採用しました");
+      },1600);
+    }
+  }
+  function fillDemo() {
+    const fields={name:"テスト 花子（架空）",age:"30",address:"東京都テスト区サンプル町1-2-3（架空）",email:"hanako@example.com",phone:"000-0000-0000"};
+    for(const [key,value] of Object.entries(fields))commit({kind:"basic",key,value},"guest");
+    const row=state.rows[0];
+    if(row)commit({kind:"row-value",id:row.id,value:"休日は散歩と読書を楽しみます。（架空の回答）"},"guest");
+    note("架空の応募者の回答を模擬");toast("架空の回答を反映しました。自由項目の見出しは担当者が入力できます。");
+  }
+  $("start-demo").onclick=()=>{
+    demo=true;active=false;ended=false;enterWorkspace();
+    $("waiting").hidden=false;$("waiting").textContent="デモ・実際の通話はありません";
+    $("video-label").textContent="架空の応募者";
+    $("sheet-demo-label").textContent="架空情報のデモ・正式な登録票ではありません";
+    $("basic-help").textContent="デモでは応募者の基本情報・回答もこの画面で編集できます。実通信では本人が入力します。";
+    fillDemo();setStatus("デモです。通話・2端末同期は実行していません。");runTests();
+  };
+  $("demo-fill").onclick=fillDemo;
+  $("demo-point").onclick=()=>{
+    const view={id:state.rows[0].id,ratio:0};moveTo(view);
+    showPoint({id:view.id,x:.18,y:.72});toast("デモ：相手が回答欄の付近を指示");
+  };
+  $("demo-confirm").onclick=()=>{commit({kind:"confirm"},"guest");toast("デモ：架空の応募者の最終確認を反映");};
+  function runTests() {
+    const results=[];
+    function test(name,fn) {
+      try{if(!fn())throw new Error("期待値と不一致");results.push("成功： "+name);}
+      catch(e){results.push("失敗： "+name+" / "+e.message);}
+    }
+    test("基本情報：応募者からの入力を受け付ける",()=>{
+      const s=initialState();return applyOperation(s,{kind:"basic",key:"name",value:"架空 太郎"},"guest")&&s.basic.name==="架空 太郎";
+    });
+    test("基本情報：担当者の直接上書きを拒否",()=>{
+      const s=initialState();return !applyOperation(s,{kind:"basic",key:"name",value:"変更"},"host")&&s.basic.name==="";
+    });
+    test("自由欄：担当者が項目名を設定",()=>{
+      const s=initialState();return applyOperation(s,{kind:"row-label",id:"free-1",value:"趣味"},"host")&&s.rows[0].label==="趣味";
+    });
+    test("自由欄：応募者が回答を入力",()=>{
+      const s=initialState();return applyOperation(s,{kind:"row-value",id:"free-1",value:"散歩"},"guest")&&s.rows[0].value==="散歩";
+    });
+    test("自由欄：応募者による項目名変更を拒否",()=>{
+      const s=initialState();return !applyOperation(s,{kind:"row-label",id:"free-1",value:"改変"},"guest");
+    });
+    test("空欄追加：担当者のみ可能",()=>{
+      const s=initialState();return !applyOperation(s,{kind:"add-row",id:"free-test"},"guest")&&applyOperation(s,{kind:"add-row",id:"free-test"},"host")&&s.rows.length===4;
+    });
+    test("最終確認後の変更で確認を解除",()=>{
+      const s=initialState();applyOperation(s,{kind:"confirm"},"guest");
+      applyOperation(s,{kind:"row-value",id:"free-1",value:"変更"},"guest");
+      return s.confirmed===false;
+    });
+    test("同時スクロール：先に操作した側を優先",()=>{
+      const first=leaseDecision(null,"host",1000);
+      return first.allowed&&!leaseDecision(first.lock,"guest",1200).allowed&&leaseDecision(first.lock,"guest",2000).allowed;
+    });
+    test("受信データ：正しい空の登録シートを受け付ける",()=>safeIncomingState(initialState()));
+    test("受信データ：不正な写真形式を拒否",()=>{
+      const s=initialState();s.photo.data="javascript:invalid";return !safeIncomingState(s);
+    });
+    test("カード位置：存在しない欄を拒否",()=>!validView({id:"missing",ratio:0}));
+    $("test-output").textContent="ブラウザ内の簡易ロジックテスト\n"+results.join("\n")+
+      "\n\n未試験：実通話、双方音声録画、2端末の画面同期、撮影了承の実通信、端末保存後の再生。\n"+
+      "この結果は本番利用可能の判定ではありません。";
+  }
+  $("run-tests").onclick=runTests;
+
+  window.addEventListener("beforeunload",e=>{
+    if(active||recorderSession||state.revision>0||recordings.length){e.preventDefault();e.returnValue="";}
+  });
+  window.addEventListener("pagehide",()=>{
+    send({t:"end"});stopTracks(local);stopTracks(remote);
+    try{peer?.destroy();}catch(_){}
+    if(recorderSession?.recorder.state==="recording")try{recorderSession.recorder.stop();}catch(_){}
+    recordings.forEach(r=>URL.revokeObjectURL(r.url));
+  });
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape"){$("mail-modal").hidden=true;closePlayback();}
+  });
+  show("start-screen");
+  $("guest-start-box").hidden=!guest;
+  $("host-start-box").hidden=guest;
+  renderState();
 })();
 </script>
 </body>
